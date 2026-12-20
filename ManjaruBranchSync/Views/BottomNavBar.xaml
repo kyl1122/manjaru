@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ManjaruBranchSync.Views.BottomNavBar">
+
+    <Grid HeightRequest="92"
+          Padding="20,0,20,18">
+
+        <!-- ADMIN NAVIGATION -->
+        <Border x:Name="AdminNav"
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 26"
+                HeightRequest="66"
+                VerticalOptions="End">
+
+            <Border.Shadow>
+                <Shadow Brush="White"
+                        Opacity="0.12"
+                        Radius="18"
+                        Offset="0,6"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+                  Padding="4,0">
+
+                <!-- ADMIN HOME -->
+                <VerticalStackLayout Grid.Column="0"
+                     VerticalOptions="Center"
+                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Image Source="https://img.icons8.com/?size=100&amp;id=83326&amp;format=png&amp;color=9CA3AF"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"/>
+
+                    <Label x:Name="AdminHomeLabel"
+           Text="Home"
+           FontSize="9.5"
+           TextColor="#9CA3AF"
+           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+                <!-- ADMIN BRANCHES -->
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBranchesTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Border Stroke="#9CA3AF"
+                                StrokeThickness="1.6"
+                                BackgroundColor="Transparent"
+                                StrokeShape="RoundRectangle 2"
+                                WidthRequest="15"
+                                HeightRequest="15"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="4"
+                                 HeightRequest="4"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="End"
+                                 Margin="4,0,0,3"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="4"
+                                 HeightRequest="4"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="End"
+                                 Margin="0,0,4,3"/>
+                    </Grid>
+
+                    <Label x:Name="AdminBranchesLabel"
+                           Text="Branches"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- ADMIN REPORTS -->
+                <VerticalStackLayout Grid.Column="2"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnReportsTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="9"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="End"
+                                 Margin="1,0,0,0"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="14"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="End"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="6"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="End"
+                                 Margin="0,0,1,0"/>
+                    </Grid>
+
+                    <Label x:Name="AdminReportsLabel"
+                           Text="Reports"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- ADMIN PROFILE -->
+                <VerticalStackLayout Grid.Column="3"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="7.5"
+                                 HeightRequest="7.5"
+                                 VerticalOptions="Start"
+                                 HorizontalOptions="Center"
+                                 Margin="0,1,0,0"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 6,6,0,0"
+                                WidthRequest="14"
+                                HeightRequest="8"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"/>
+                    </Grid>
+
+                    <Label x:Name="AdminProfileLabel"
+                           Text="Profile"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- COORDINATOR NAVIGATION -->
+        <Border x:Name="CoordinatorNav"
+                BackgroundColor="White"
+                Stroke="#E5E7EB"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 26"
+                HeightRequest="66"
+                VerticalOptions="End">
+
+            <Border.Shadow>
+                <Shadow Brush="#1F2937"
+                        Opacity="0.12"
+                        Radius="18"
+                        Offset="0,6"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*,*"
+                  Padding="4,0">
+
+                <!-- COORDINATOR TASKS -->
+                <VerticalStackLayout Grid.Column="0"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTasksTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <VerticalStackLayout WidthRequest="20"
+                                         HeightRequest="20"
+                                         Spacing="4"
+                                         HorizontalOptions="Center">
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="18"
+                                 CornerRadius="1"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="18"
+                                 CornerRadius="1"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="13"
+                                 CornerRadius="1"
+                                 HorizontalOptions="Start"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="CoordTasksLabel"
+                           Text="Tasks"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- COORDINATOR TEAM -->
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTeamTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="6.5"
+                                 HeightRequest="6.5"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="Start"
+                                 Margin="0,1,0,0"/>
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="6.5"
+                                 HeightRequest="6.5"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Start"
+                                 Margin="0,1,0,0"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 5,5,0,0"
+                                WidthRequest="10"
+                                HeightRequest="7"
+                                HorizontalOptions="Start"
+                                VerticalOptions="End"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 5,5,0,0"
+                                WidthRequest="10"
+                                HeightRequest="7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End"/>
+                    </Grid>
+
+                    <Label x:Name="CoordTeamLabel"
+                           Text="Team"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- COORDINATOR REPORTS -->
+                <VerticalStackLayout Grid.Column="2"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnReportsTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="9"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="End"
+                                 Margin="1,0,0,0"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="14"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="End"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 WidthRequest="3.4"
+                                 HeightRequest="6"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="End"
+                                 Margin="0,0,1,0"/>
+                    </Grid>
+
+                    <Label x:Name="CoordReportsLabel"
+                           Text="Reports"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- COORDINATOR PROFILE -->
+                <VerticalStackLayout Grid.Column="3"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="7.5"
+                                 HeightRequest="7.5"
+                                 VerticalOptions="Start"
+                                 HorizontalOptions="Center"
+                                 Margin="0,1,0,0"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 6,6,0,0"
+                                WidthRequest="14"
+                                HeightRequest="8"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"/>
+                    </Grid>
+
+                    <Label x:Name="CoordProfileLabel"
+                           Text="Profile"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- EMPLOYEE NAVIGATION -->
+        <Border x:Name="EmployeeNav"
+                BackgroundColor="White"
+                Stroke="#E5E7EB"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 26"
+                HeightRequest="66"
+                VerticalOptions="End">
+
+            <Border.Shadow>
+                <Shadow Brush="#1F2937"
+                        Opacity="0.12"
+                        Radius="18"
+                        Offset="0,6"/>
+            </Border.Shadow>
+
+            <Grid ColumnDefinitions="*,*,*"
+                  Padding="4,0">
+
+                <!-- EMPLOYEE TASKS -->
+                <VerticalStackLayout Grid.Column="0"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTasksTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <VerticalStackLayout WidthRequest="20"
+                                         HeightRequest="20"
+                                         Spacing="4"
+                                         HorizontalOptions="Center">
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="18"
+                                 CornerRadius="1"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="18"
+                                 CornerRadius="1"/>
+
+                        <BoxView Color="#9CA3AF"
+                                 HeightRequest="2.2"
+                                 WidthRequest="13"
+                                 CornerRadius="1"
+                                 HorizontalOptions="Start"/>
+                    </VerticalStackLayout>
+
+                    <Label x:Name="EmpTasksLabel"
+                           Text="Tasks"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- EMPLOYEE TEAM -->
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTeamTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="6.5"
+                                 HeightRequest="6.5"
+                                 HorizontalOptions="Start"
+                                 VerticalOptions="Start"
+                                 Margin="0,1,0,0"/>
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="6.5"
+                                 HeightRequest="6.5"
+                                 HorizontalOptions="End"
+                                 VerticalOptions="Start"
+                                 Margin="0,1,0,0"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 5,5,0,0"
+                                WidthRequest="10"
+                                HeightRequest="7"
+                                HorizontalOptions="Start"
+                                VerticalOptions="End"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 5,5,0,0"
+                                WidthRequest="10"
+                                HeightRequest="7"
+                                HorizontalOptions="End"
+                                VerticalOptions="End"/>
+                    </Grid>
+
+                    <Label x:Name="EmpTeamLabel"
+                           Text="Team"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+                <!-- EMPLOYEE PROFILE -->
+                <VerticalStackLayout Grid.Column="2"
+                                     VerticalOptions="Center"
+                                     Spacing="4">
+
+                    <VerticalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                    </VerticalStackLayout.GestureRecognizers>
+
+                    <Grid WidthRequest="20"
+                          HeightRequest="20"
+                          HorizontalOptions="Center">
+
+                        <Ellipse Fill="#9CA3AF"
+                                 WidthRequest="7.5"
+                                 HeightRequest="7.5"
+                                 VerticalOptions="Start"
+                                 HorizontalOptions="Center"
+                                 Margin="0,1,0,0"/>
+
+                        <Border BackgroundColor="#9CA3AF"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 6,6,0,0"
+                                WidthRequest="14"
+                                HeightRequest="8"
+                                VerticalOptions="End"
+                                HorizontalOptions="Center"/>
+                    </Grid>
+
+                    <Label x:Name="EmpProfileLabel"
+                           Text="Profile"
+                           FontSize="9.5"
+                           TextColor="#9CA3AF"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- ADMIN CREATE TASK BUTTON -->
+        <Border x:Name="AdminFab"
+                BackgroundColor="#EA444A"
+                StrokeShape="RoundRectangle 25"
+                StrokeThickness="0"
+                WidthRequest="52"
+                HeightRequest="52"
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                Margin="0,-8,0,0">
+
+            <Border.Shadow>
+                <Shadow Brush="#242022"
+                        Opacity="0.25"
+                        Radius="10"
+                        Offset="0,6"/>
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCreateTaskFabTapped"/>
+            </Border.GestureRecognizers>
+
+            <Label Text="+"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="White"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Margin="0,-2,0,0"/>
+        </Border>
+
+        <!-- COORDINATOR CREATE TASK BUTTON -->
+        <Border x:Name="CoordinatorFab"
+                BackgroundColor="#EA444A"
+                StrokeShape="RoundRectangle 26"
+                StrokeThickness="0"
+                WidthRequest="52"
+                HeightRequest="52"
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                Margin="0,-8,0,0"
+                ZIndex="10"
+                IsVisible="{Binding Source={x:Reference CoordinatorNav},
+                                    Path=IsVisible}">
+
+            <Border.Shadow>
+                <Shadow Brush="#242022"
+                        Opacity="0.25"
+                        Radius="10"
+                        Offset="0,6"/>
+            </Border.Shadow>
+
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCreateTaskFabTapped"/>
+            </Border.GestureRecognizers>
+
+            <Image Source="https://img.icons8.com/?size=100&amp;id=354k6pS0PoMI&amp;format=png&amp;color=FFFFFF"
+                   WidthRequest="24"
+                   HeightRequest="24"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Border>
+
+    </Grid>
+
+</ContentView>

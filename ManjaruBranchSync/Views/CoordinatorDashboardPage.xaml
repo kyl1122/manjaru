@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             xmlns:views="clr-namespace:ManjaruBranchSync.Views"
+             x:Class="ManjaruBranchSync.Views.CoordinatorDashboardPage"
+             x:DataType="vm:CoordinatorDashboardViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="0">
+
+                <!-- HEADER -->
+                <Grid BackgroundColor="White"
+                      Padding="20,18"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="12">
+
+                    <!-- LOGO -->
+                    <Image Grid.Column="0"
+                           Source="logo.png"
+                           WidthRequest="46"
+                           HeightRequest="46"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <!-- ACCOUNT INFORMATION -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="1">
+
+                        <Label Text="Welcome back"
+                               FontSize="11"
+                               TextColor="#6B7280"/>
+
+                        <Label Text="{Binding CoordinatorName}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"
+                               LineBreakMode="TailTruncation"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- FEEDBACK BUTTON -->
+                    <Grid Grid.Column="2"
+                          WidthRequest="42"
+                          HeightRequest="42"
+                          VerticalOptions="Center"
+                          Margin="0,0,50,0">
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding GoToFeedbackCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                    </Grid>
+
+                    <!-- NOTIFICATION BUTTON -->
+                    <Grid Grid.Column="2"
+                          WidthRequest="42"
+                          HeightRequest="42"
+                          HorizontalOptions="End"
+                          VerticalOptions="Center">
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding GoToNotificationsCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                        <!-- BUTTON BACKGROUND -->
+                        <Border BackgroundColor="#F3F4F6"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0"
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        <!-- NOTIFICATION ICON -->
+                        <Image Source="https://img.icons8.com/?size=100&amp;id=82WJahgF7uQb&amp;format=png&amp;color=000000"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               InputTransparent="True"/>
+
+                        <!-- UNREAD BADGE -->
+                        <Border BackgroundColor="#EA444A"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 8"
+                                WidthRequest="16"
+                                HeightRequest="16"
+                                Padding="0"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                TranslationX="3"
+                                TranslationY="-3"
+                                ZIndex="10"
+                                InputTransparent="True"
+                                IsVisible="{Binding HasUnreadNotifs}">
+
+                            <Label Text="{Binding UnreadNotifCount}"
+                                   FontSize="8"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </Grid>
+
+
+                <!-- PAGE CONTENT -->
+                <VerticalStackLayout Padding="20,20,20,112"
+                                     Spacing="20">
+
+                    <!-- SEARCH TASK -->
+                    <Border BackgroundColor="White"
+                            Stroke="#E5E7EB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 14"
+                            HeightRequest="48"
+                            Padding="12,0">
+
+                        <Grid ColumnDefinitions="Auto,*"
+                              ColumnSpacing="8">
+
+                            <Image Grid.Column="0"
+                                   Source="https://img.icons8.com/?size=100&amp;id=132&amp;format=png&amp;color=6B7280"
+                                   WidthRequest="18"
+                                   HeightRequest="18"
+                                   Aspect="AspectFit"
+                                   VerticalOptions="Center"/>
+
+                            <Entry Grid.Column="1"
+                                   Text="{Binding SearchText}"
+                                   Placeholder="Search task..."
+                                   PlaceholderColor="#9CA3AF"
+                                   TextColor="#1F2937"
+                                   FontSize="13"
+                                   BackgroundColor="Transparent"
+                                   VerticalOptions="Center"/>
+
+                        </Grid>
+
+                    </Border>
+
+
+                    <Label Text="Overview"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937"/>
+
+
+                    <!-- STATISTICS -->
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <!-- TO DO -->
+                        <Border Grid.Column="0"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,14"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="To Do"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*">
+
+                                <Label Grid.Row="0"
+                                       Text="TO DO"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#9CA3AF"
+                                       CharacterSpacing="0.6"/>
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding PendingCount}"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="#F97316"
+                                       VerticalOptions="End"/>
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- ONGOING -->
+                        <Border Grid.Column="1"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,14"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="Ongoing"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*">
+
+                                <Label Grid.Row="0"
+                                       Text="ONGOING"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#9CA3AF"
+                                       CharacterSpacing="0.6"/>
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding OngoingCount}"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="#2563EB"
+                                       VerticalOptions="End"/>
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- DONE -->
+                        <Border Grid.Column="2"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,14"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="Done"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*">
+
+                                <Label Grid.Row="0"
+                                       Text="DONE"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#9CA3AF"
+                                       CharacterSpacing="0.6"/>
+
+                                <Label Grid.Row="1"
+                                       Text="{Binding CompletedCount}"
+                                       FontSize="22"
+                                       FontAttributes="Bold"
+                                       TextColor="#16A34A"
+                                       VerticalOptions="End"/>
+
+                            </Grid>
+
+                        </Border>
+
+                    </Grid>
+                    
+
+
+                    <!-- MY TASKS HEADER -->
+                    <VerticalStackLayout Spacing="2"
+                                         Margin="0,4,0,0">
+
+                        <Label Text="My tasks"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                        <Label Text="Finished tasks move to your Done count and drop off this list."
+                               FontSize="10.5"
+                               TextColor="#9CA3AF"/>
+
+                    </VerticalStackLayout>
+
+
+                    <!-- TASK FILTERS -->
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="8"
+                          IsVisible="{Binding IsCoordinator}">
+
+                        <!-- ASSIGNED TO ME -->
+                        <Border Grid.Column="0"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="0,9">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding TaskViewMode}"
+                                             Value="AssignedToMe">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectTaskViewModeCommand}"
+                                    CommandParameter="AssignedToMe"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Assigned to me"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="#6B7280">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding TaskViewMode}"
+                                                 Value="AssignedToMe">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+
+                        <!-- ASSIGNED BY ME -->
+                        <Border Grid.Column="1"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1.5"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="0,9">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding TaskViewMode}"
+                                             Value="AssignedByMe">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectTaskViewModeCommand}"
+                                    CommandParameter="AssignedByMe"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Assigned by me"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   HorizontalOptions="Center"
+                                   TextColor="#6B7280">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding TaskViewMode}"
+                                                 Value="AssignedByMe">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+                    </Grid>
+
+
+                    <!-- LOADING -->
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#EA444A"/>
+
+
+                    <!-- TASK LIST -->
+                    <CollectionView ItemsSource="{Binding MyTasks}">
+
+                        <CollectionView.EmptyView>
+
+                            <VerticalStackLayout Padding="0,24"
+                                                 Spacing="4">
+
+                                <Label Text="Nothing active right now"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"
+                                       HorizontalOptions="Center"/>
+
+                                <Label FontSize="11"
+                                       TextColor="#9CA3AF"
+                                       HorizontalOptions="Center">
+
+                                    <Label.Triggers>
+
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding TaskViewMode}"
+                                                     Value="AssignedByMe">
+
+                                            <Setter Property="Text"
+                                                    Value="Tasks you assign to employees will show up here."/>
+
+                                        </DataTrigger>
+
+                                        <DataTrigger TargetType="Label"
+                                                     Binding="{Binding TaskViewMode}"
+                                                     Value="AssignedToMe">
+
+                                            <Setter Property="Text"
+                                                    Value="New tasks assigned to you will show up here."/>
+
+                                        </DataTrigger>
+
+                                    </Label.Triggers>
+
+                                </Label>
+
+                            </VerticalStackLayout>
+
+                        </CollectionView.EmptyView>
+
+
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate x:DataType="models:TaskModel">
+
+                                <Border BackgroundColor="White"
+                                        Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="16,14"
+                                        Margin="0,0,0,10">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CoordinatorDashboardViewModel}}, Path=GoToTaskDetailCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    </Border.GestureRecognizers>
+
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <Grid ColumnDefinitions="*,Auto">
+
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Title}"
+                                                   FontSize="13.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1F2937"
+                                                   LineBreakMode="TailTruncation"/>
+
+                                            <Border Grid.Column="1"
+                                                    BackgroundColor="{Binding Priority, Converter={StaticResource PriorityBadgeBgConverter}}"
+                                                    StrokeShape="RoundRectangle 7"
+                                                    StrokeThickness="0"
+                                                    Padding="8,3">
+
+                                                <Label Text="{Binding Priority}"
+                                                       FontSize="9.5"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding Priority, Converter={StaticResource PriorityBadgeTextConverter}}"/>
+
+                                            </Border>
+
+                                        </Grid>
+
+
+                                        <Label Text="{Binding Description}"
+                                               FontSize="11.5"
+                                               TextColor="#6B7280"
+                                               MaxLines="2"/>
+
+                                        <Label Text="{Binding AssignedToName, StringFormat='Assigned to: {0}'}"
+                                               FontSize="10.5"
+                                               TextColor="#6B7280"/>
+
+                                        <Label Text="{Binding Deadline, StringFormat='Due: {0}'}"
+                                               FontSize="10.5"
+                                               TextColor="#EA444A"/>
+
+
+                                        <Border BackgroundColor="{Binding Status, Converter={StaticResource StatusBadgeBgConverter}}"
+                                                StrokeShape="RoundRectangle 8"
+                                                StrokeThickness="0"
+                                                Padding="9,4"
+                                                HorizontalOptions="Start">
+
+                                            <Label Text="{Binding Status}"
+                                                   FontSize="9.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{Binding Status, Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+
+        <!-- BOTTOM NAVIGATION -->
+        <Grid Grid.Row="1">
+
+            <views:BottomNavBar ActiveTab="Tasks"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,568 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             xmlns:views="clr-namespace:ManjaruBranchSync.Views"
+             x:Class="ManjaruBranchSync.Views.AdminDashboardPage"
+             x:DataType="vm:AdminDashboardViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- SCROLLABLE CONTENT -->
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- TOP BAR -->
+                <Grid BackgroundColor="White"
+                      Padding="20,18,20,18"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="12">
+
+                    <!-- LOGO -->
+                    <Border Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            HeightRequest="46"
+                            WidthRequest="46">
+
+                        <Image Source="logo.png"
+                               Aspect="AspectFit"
+                               HeightRequest="46"
+                               WidthRequest="46"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+
+                    </Border>
+
+                    <!-- WELCOME MESSAGE -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="1">
+
+                        <Label Text="Welcome back"
+                               FontSize="11"
+                               TextColor="#6B7280"/>
+
+                        <Label Text="{Binding AdminName}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- NOTIFICATION BUTTON -->
+                    <Grid Grid.Column="2"
+      WidthRequest="42"
+      HeightRequest="42"
+      HorizontalOptions="End"
+      VerticalOptions="Center">
+
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+            Command="{Binding GoToNotificationsCommand}"/>
+                        </Grid.GestureRecognizers>
+
+                        <!-- BUTTON BACKGROUND -->
+                        <Border BackgroundColor="#F3F4F6"
+            StrokeShape="RoundRectangle 12"
+            StrokeThickness="0"
+            WidthRequest="42"
+            HeightRequest="42"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"/>
+
+                        <!-- NOTIFICATION ICON -->
+                        <Image Source="https://img.icons8.com/?size=100&amp;id=82WJahgF7uQb&amp;format=png&amp;color=000000"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"
+           InputTransparent="True"/>
+
+                        <!-- UNREAD BADGE -->
+                        <Border BackgroundColor="#EA444A"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 8"
+            WidthRequest="16"
+            HeightRequest="16"
+            Padding="0"
+            HorizontalOptions="End"
+            VerticalOptions="Start"
+            TranslationX="3"
+            TranslationY="-3"
+            ZIndex="10"
+            InputTransparent="True"
+            IsVisible="{Binding HasUnreadNotifs}">
+
+                            <Label Text="{Binding UnreadNotifCount}"
+               FontSize="8"
+               FontAttributes="Bold"
+               TextColor="White"
+               HorizontalOptions="Center"
+               VerticalOptions="Center"
+               HorizontalTextAlignment="Center"
+               VerticalTextAlignment="Center"
+               InputTransparent="True"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </Grid>
+
+                <VerticalStackLayout Padding="20,20,20,112"
+                                     Spacing="20">
+
+                    <!-- OVERVIEW -->
+                    <Label Text="Overview"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#242022"/>
+
+                    <!-- STAT GRID -->
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="12">
+
+                        <!-- TO DO -->
+                        <Border Grid.Row="0"
+                                Grid.Column="0"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="16,15"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="To Do"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*"
+                                  ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Text="TO DO"
+                                       FontSize="10.5"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       TextColor="#242022"
+                                       CharacterSpacing="0.8"/>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding PendingTasks}"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="#F97316"
+                                       HorizontalOptions="Center"/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- ONGOING -->
+                        <Border Grid.Row="0"
+                                Grid.Column="1"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="16,15"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="Ongoing"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*"
+                                  ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Text="ONGOING"
+                                       FontSize="10.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       HorizontalOptions="Center"
+                                       CharacterSpacing="0.8"/>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding OngoingTasks}"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="#2563EB"
+                                       HorizontalOptions="Center"/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- DONE -->
+                        <Border Grid.Row="1"
+                                Grid.Column="0"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="16,15"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToFilteredTasksCommand}"
+                                    CommandParameter="Done"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*"
+                                  ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Text="DONE"
+                                       FontSize="10.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       HorizontalOptions="Center"
+                                       CharacterSpacing="0.8"/>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding CompletedTasks}"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="#16A34A"
+                                       HorizontalOptions="Center"/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- TOTAL -->
+                        <Border Grid.Row="1"
+                                Grid.Column="1"
+                                BackgroundColor="White"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="16,15"
+                                HeightRequest="80">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToAllTasksCommand}"/>
+                            </Border.GestureRecognizers>
+
+                            <Grid RowDefinitions="Auto,*"
+                                  ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Row="0"
+                                       Grid.Column="0"
+                                       Grid.ColumnSpan="2"
+                                       Text="TOTAL"
+                                       FontSize="10.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       HorizontalOptions="Center"
+                                       CharacterSpacing="0.8"/>
+
+                                <Label Grid.Row="1"
+                                       Grid.Column="0"
+                                       Text="{Binding TotalTasks}"
+                                       FontSize="26"
+                                       FontAttributes="Bold"
+                                       TextColor="#1F2937"
+                                       HorizontalOptions="Center"/>
+
+
+                            </Grid>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- WEEKLY PROGRESS -->
+                    <Border BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="18,16">
+
+                        <VerticalStackLayout Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+                                <Label Grid.Column="0"
+                                       Text="Weekly progress"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"/>
+
+                                <Label Grid.Column="1"
+                                       Text="{Binding WeeklyCompleted}"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#EA444A"/>
+
+                            </Grid>
+
+                            <ProgressBar Progress="{Binding WeeklyProgress}"
+                                         ProgressColor="#EA444A"
+                                         BackgroundColor="#F3F4F6"/>
+
+                            <Label Text="{Binding WeeklyTotal, StringFormat='{0} tasks created this week'}"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#242022"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- MANAGE -->
+                    <Label Text="Manage"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#242022"
+                           Margin="0,4,0,0"/>
+
+                    <Border BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="0">
+
+                        <VerticalStackLayout Spacing="0">
+
+                            <!-- COORDINATORS -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="18,15">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding GoToManageUsersCommand}"/>
+                                </Grid.GestureRecognizers>
+
+                                <Label Grid.Column="0"
+                                       Text="Coordinators"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="&#8250;"
+                                       FontSize="15"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="#9CA3A4"
+                                     Margin="18,0"/>
+
+                            <!-- PERFORMANCE EVALUATION -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="18,15">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding GoToPerformanceEvalCommand}"/>
+                                </Grid.GestureRecognizers>
+
+                                <Label Grid.Column="0"
+                                       Text="Performance Evaluation"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="&#8250;"
+                                       FontSize="15"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="#9CA3A4"
+                                     Margin="18,0"/>
+
+                            <!-- FEEDBACK -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="18,15">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding GoToFeedbackInboxCommand}"/>
+                                </Grid.GestureRecognizers>
+
+                                <Label Grid.Column="0"
+                                       Text="Feedback"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="&#8250;"
+                                       FontSize="15"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                            <BoxView HeightRequest="1"
+                                     BackgroundColor="#9CA3A4"
+                                     Margin="18,0"/>
+
+                            <!-- VOICE CALL -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="18,15">
+
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding GoToVoiceCallCommand}"/>
+                                </Grid.GestureRecognizers>
+
+                                <Label Grid.Column="0"
+                                       Text="Voice Call a Branch"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                                <Label Grid.Column="1"
+                                       Text="&#8250;"
+                                       FontSize="15"
+                                       TextColor="#242022"
+                                       VerticalOptions="Center"/>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- RECENT TASKS -->
+                    <Grid ColumnDefinitions="*,Auto"
+                          Margin="0,4,0,0">
+
+                        <Label Grid.Column="0"
+                               Text="Recent tasks"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#242022"/>
+
+                        <Label Grid.Column="1"
+                               Text="View all"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#EA444A"
+                               VerticalOptions="Center">
+
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding GoToAllTasksCommand}"/>
+                            </Label.GestureRecognizers>
+
+                        </Label>
+
+                    </Grid>
+
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#EA444A"/>
+
+                    <CollectionView ItemsSource="{Binding RecentTasks}">
+
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate x:DataType="models:TaskModel">
+
+                                <Border BackgroundColor="White"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="16,13"
+                                        Margin="0,0,0,10">
+
+                                    <!-- CLICK RECENT TASK -->
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Tapped="OnRecentTaskTapped"
+                                            CommandParameter="{Binding .}"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <Grid ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="8">
+
+                                        <VerticalStackLayout Grid.Column="0"
+                                                             Spacing="4">
+
+                                            <Label Text="{Binding Title}"
+                                                   FontSize="13.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#242022"/>
+
+                                            <Label Text="{Binding BranchName}"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#242022"/>
+
+                                            <Label Text="{Binding Deadline, StringFormat='Due: {0}'}"
+                                                   FontSize="10"
+                                                   TextColor="#EA444A"/>
+
+                                        </VerticalStackLayout>
+
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="{Binding Status, Converter={StaticResource StatusBadgeBgConverter}}"
+                                                StrokeShape="RoundRectangle 8"
+                                                StrokeThickness="0"
+                                                Padding="9,5"
+                                                VerticalOptions="Center">
+
+                                            <Label Text="{Binding Status}"
+                                                   FontSize="10"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{Binding Status, Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                        </Border>
+
+                                    </Grid>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- STICKY BOTTOM NAV -->
+        <views:BottomNavBar Grid.Row="1"
+                            ActiveTab="Tasks"/>
+
+    </Grid>
+
+</ContentPage>

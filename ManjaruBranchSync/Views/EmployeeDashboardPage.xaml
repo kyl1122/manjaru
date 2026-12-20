@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             xmlns:views="clr-namespace:ManjaruBranchSync.Views"
+             x:Class="ManjaruBranchSync.Views.EmployeeDashboardPage"
+             x:DataType="vm:CoordinatorDashboardViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- ================================================= -->
+                <!-- HEADER -->
+                <!-- ================================================= -->
+
+                <Grid BackgroundColor="White"
+                      Padding="20,18"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="12">
+
+                    <!-- LOGO -->
+                    <Image Grid.Column="0"
+                           Source="logo.png"
+                           WidthRequest="46"
+                           HeightRequest="46"
+                           Aspect="AspectFit"
+                           VerticalOptions="Center"/>
+
+                    <!-- ACCOUNT INFORMATION -->
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="1">
+
+                        <Label Text="Welcome back"
+                               FontSize="11"
+                               TextColor="#6B7280"/>
+
+                        <Label Text="{Binding CoordinatorName}"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"
+                               LineBreakMode="TailTruncation"/>
+
+                    </VerticalStackLayout>
+
+                    <!-- ================================================= -->
+                    <!-- NOTIFICATION BUTTON -->
+                    <!-- ================================================= -->
+
+                    <Grid Grid.Column="2"
+                          WidthRequest="42"
+                          HeightRequest="42"
+                          HorizontalOptions="End"
+                          VerticalOptions="Center">
+
+                        <Grid.GestureRecognizers>
+
+                            <TapGestureRecognizer
+                                Command="{Binding GoToNotificationsCommand}"/>
+
+                        </Grid.GestureRecognizers>
+
+                        <!-- BACKGROUND -->
+                        <Border BackgroundColor="#F3F4F6"
+                                StrokeShape="RoundRectangle 12"
+                                StrokeThickness="0"
+                                WidthRequest="42"
+                                HeightRequest="42"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                        <!-- BELL ICON -->
+                        <Image Source="https://img.icons8.com/?size=100&amp;id=82WJahgF7uQb&amp;format=png&amp;color=000000"
+                               WidthRequest="20"
+                               HeightRequest="20"
+                               Aspect="AspectFit"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               InputTransparent="True"/>
+
+                        <!-- UNREAD BADGE -->
+                        <Border BackgroundColor="#EA444A"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 8"
+                                WidthRequest="16"
+                                HeightRequest="16"
+                                Padding="0"
+                                HorizontalOptions="End"
+                                VerticalOptions="Start"
+                                TranslationX="3"
+                                TranslationY="-3"
+                                ZIndex="10"
+                                InputTransparent="True"
+                                IsVisible="{Binding HasUnreadNotifs}">
+
+                            <Label Text="{Binding UnreadNotifCount}"
+                                   FontSize="8"
+                                   FontAttributes="Bold"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center"/>
+
+                        </Border>
+
+                    </Grid>
+
+                </Grid>
+                
+
+                <!-- ================================================= -->
+                <!-- MY TASKS -->
+                <!-- ================================================= -->
+
+                <VerticalStackLayout Padding="20,18,20,112"
+                                     Spacing="14">
+
+                    <!-- TITLE -->
+                    <VerticalStackLayout Spacing="2">
+
+                        <Label Text="My Tasks"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+
+                    </VerticalStackLayout>
+                    <!-- ================================================= -->
+                    <!-- SEARCH TASK -->
+                    <!-- ================================================= -->
+
+                    <Border BackgroundColor="White"
+        Stroke="#E5E7EB"
+        StrokeThickness="1"
+        StrokeShape="RoundRectangle 14"
+        HeightRequest="48"
+        Padding="12,0">
+
+                        <Grid ColumnDefinitions="Auto,*"
+          ColumnSpacing="8">
+
+                            <Image Grid.Column="0"
+               Source="https://img.icons8.com/?size=100&amp;id=132&amp;format=png&amp;color=6B7280"
+               WidthRequest="18"
+               HeightRequest="18"
+               Aspect="AspectFit"
+               VerticalOptions="Center"/>
+
+                            <Entry Grid.Column="1"
+               Text="{Binding SearchText}"
+               Placeholder="Search task..."
+               PlaceholderColor="#9CA3AF"
+               TextColor="#1F2937"
+               FontSize="13"
+               BackgroundColor="Transparent"
+               VerticalOptions="Center"/>
+
+                        </Grid>
+
+                    </Border>
+
+                    <!-- ================================================= -->
+                    <!-- TASK FILTERS -->
+                    <!-- ================================================= -->
+
+                    <Grid ColumnDefinitions="*,*,*,*"
+                          ColumnSpacing="6">
+
+                        <!-- ALL -->
+                        <Border Grid.Column="0"
+                                HeightRequest="38"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 19">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding StatusFilter}"
+                                             Value="All">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectStatusFilterCommand}"
+                                    CommandParameter="All"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="All"
+                                   FontSize="10"
+                                   FontAttributes="Bold"
+                                   TextColor="#6B7280"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding StatusFilter}"
+                                                 Value="All">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+                        <!-- TO DO -->
+                        <Border Grid.Column="1"
+                                HeightRequest="38"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 19">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding StatusFilter}"
+                                             Value="To Do">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectStatusFilterCommand}"
+                                    CommandParameter="To Do"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="To Do"
+                                   FontSize="9.5"
+                                   FontAttributes="Bold"
+                                   TextColor="#6B7280"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding StatusFilter}"
+                                                 Value="To Do">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+                        <!-- ONGOING -->
+                        <Border Grid.Column="2"
+                                HeightRequest="38"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 19">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding StatusFilter}"
+                                             Value="Ongoing">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectStatusFilterCommand}"
+                                    CommandParameter="Ongoing"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Ongoing"
+                                   FontSize="9"
+                                   FontAttributes="Bold"
+                                   TextColor="#6B7280"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding StatusFilter}"
+                                                 Value="Ongoing">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+                        <!-- DONE -->
+                        <Border Grid.Column="3"
+                                HeightRequest="38"
+                                BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 19">
+
+                            <Border.Triggers>
+
+                                <DataTrigger TargetType="Border"
+                                             Binding="{Binding StatusFilter}"
+                                             Value="Done">
+
+                                    <Setter Property="BackgroundColor"
+                                            Value="#EA444A"/>
+
+                                    <Setter Property="Stroke"
+                                            Value="#EA444A"/>
+
+                                </DataTrigger>
+
+                            </Border.Triggers>
+
+                            <Border.GestureRecognizers>
+
+                                <TapGestureRecognizer
+                                    Command="{Binding SelectStatusFilterCommand}"
+                                    CommandParameter="Done"/>
+
+                            </Border.GestureRecognizers>
+
+                            <Label Text="Done"
+                                   FontSize="9.5"
+                                   FontAttributes="Bold"
+                                   TextColor="#6B7280"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center">
+
+                                <Label.Triggers>
+
+                                    <DataTrigger TargetType="Label"
+                                                 Binding="{Binding StatusFilter}"
+                                                 Value="Done">
+
+                                        <Setter Property="TextColor"
+                                                Value="White"/>
+
+                                    </DataTrigger>
+
+                                </Label.Triggers>
+
+                            </Label>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- ================================================= -->
+                    <!-- LOADING -->
+                    <!-- ================================================= -->
+
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#EA444A"/>
+
+                    <!-- ================================================= -->
+                    <!-- TASK LIST -->
+                    <!-- ================================================= -->
+
+                    <CollectionView ItemsSource="{Binding FilteredMyTasks}"
+                                    SelectionMode="None">
+
+                        <!-- EMPTY -->
+                        <CollectionView.EmptyView>
+
+                            <VerticalStackLayout Padding="0,28"
+                                                 Spacing="5">
+
+                                <Label Text="No tasks found"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"
+                                       HorizontalOptions="Center"/>
+
+                                <Label Text="There are no tasks under this filter."
+                                       FontSize="11"
+                                       TextColor="#9CA3AF"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+
+                            </VerticalStackLayout>
+
+                        </CollectionView.EmptyView>
+
+                        <!-- TASK CARD -->
+                        <CollectionView.ItemTemplate>
+
+                            <DataTemplate x:DataType="models:TaskModel">
+
+                                <Border BackgroundColor="White"
+                                        Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="16,14"
+                                        Margin="0,0,0,10">
+
+                                    <Border.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CoordinatorDashboardViewModel}},
+                                                              Path=GoToTaskDetailCommand}"
+                                            CommandParameter="{Binding .}"/>
+
+                                    </Border.GestureRecognizers>
+
+                                    <VerticalStackLayout Spacing="6">
+
+                                        <!-- TITLE + PRIORITY -->
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              ColumnSpacing="8">
+
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding Title}"
+                                                   FontSize="13.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1F2937"
+                                                   VerticalOptions="Center"
+                                                   LineBreakMode="TailTruncation"/>
+
+                                            <!-- PRIORITY -->
+                                            <Border Grid.Column="1"
+                                                    BackgroundColor="{Binding Priority,
+                                                        Converter={StaticResource PriorityBadgeBgConverter}}"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 7"
+                                                    Padding="8,3">
+
+                                                <Label Text="{Binding Priority}"
+                                                       FontSize="9.5"
+                                                       FontAttributes="Bold"
+                                                       TextColor="{Binding Priority,
+                                                           Converter={StaticResource PriorityBadgeTextConverter}}"/>
+
+                                            </Border>
+
+                                        </Grid>
+
+                                        <!-- DESCRIPTION -->
+                                        <Label Text="{Binding Description}"
+                                               FontSize="11.5"
+                                               TextColor="#6B7280"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation"/>
+
+                                        <!-- DEADLINE -->
+                                        <Label Text="{Binding Deadline,
+                                                      StringFormat='Due: {0}'}"
+                                               FontSize="10.5"
+                                               TextColor="#EA444A"/>
+
+                                        <!-- STATUS -->
+                                        <Border BackgroundColor="{Binding Status,
+                                                    Converter={StaticResource StatusBadgeBgConverter}}"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="9,4"
+                                                HorizontalOptions="Start">
+
+                                            <Label Text="{Binding Status}"
+                                                   FontSize="9.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{Binding Status,
+                                                       Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </Border>
+
+                            </DataTemplate>
+
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- ================================================= -->
+        <!-- BOTTOM NAVIGATION -->
+        <!-- ================================================= -->
+
+        <Grid Grid.Row="1">
+
+            <views:BottomNavBar ActiveTab="Tasks"/>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

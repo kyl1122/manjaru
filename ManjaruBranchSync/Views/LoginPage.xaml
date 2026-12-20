@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             x:Class="ManjaruBranchSync.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             BackgroundColor="White"
+             Shell.NavBarIsVisible="False">
+    <Grid>
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="32,72,32,40" VerticalOptions="Center">
+
+            <!-- BRAND MARK -->
+            <Image Source="logo.png"
+                   Aspect="AspectFit"
+                   WidthRequest="190"
+                   HeightRequest="127"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,36"/>
+
+            <!-- EMAIL -->
+            <Border BackgroundColor="White" Stroke="#E5E7EB" StrokeThickness="1.3" StrokeShape="RoundRectangle 24" HeightRequest="52" Margin="0,0,0,14">
+                <Entry Placeholder="Email"
+                       PlaceholderColor="#9CA3AF"
+                       TextColor="#1F2937"
+                       Text="{Binding Email}"
+                       Keyboard="Email"
+                       FontSize="14.5"
+                       BackgroundColor="Transparent"
+                       Margin="20,0"
+                       VerticalOptions="Center"/>
+            </Border>
+
+            <!-- PASSWORD -->
+                <Border BackgroundColor="White"
+                    Stroke="#E5E7EB"
+                    StrokeThickness="1.3"
+                    StrokeShape="RoundRectangle 24"
+                    HeightRequest="52"
+                    Margin="0,0,0,10">
+
+                    <Grid ColumnDefinitions="*,Auto"
+                      Padding="20,0,18,0">
+
+                        <Entry Grid.Column="0"
+                           Placeholder="Password"
+                           PlaceholderColor="#9CA3AF"
+                           TextColor="#1F2937"
+                           Text="{Binding Password}"
+                           IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InverseBoolConverter}}"
+                           FontSize="14.5"
+                           BackgroundColor="Transparent"
+                           VerticalOptions="Center"/>
+
+                        <!-- PASSWORD VISIBILITY TOGGLE -->
+                        <Grid Grid.Column="1"
+                              WidthRequest="24"
+                              HeightRequest="24"
+                              VerticalOptions="Center">
+
+                            <!-- Password is visible -->
+                            <Image Source="https://img.icons8.com/?size=100&amp;id=85028&amp;format=png&amp;color=000000"
+                                   IsVisible="{Binding IsPasswordVisible}"
+                                   WidthRequest="22"
+                                   HeightRequest="22">
+
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer
+                            Command="{Binding ToggleShowPasswordCommand}" />
+                                </Image.GestureRecognizers>
+
+                            </Image>
+
+                            <!-- Password is hidden -->
+                            <Image Source="https://img.icons8.com/?size=100&amp;id=96151&amp;format=png&amp;color=000000"
+                                   IsVisible="{Binding IsPasswordVisible, Converter={StaticResource InverseBoolConverter}}"
+                                   WidthRequest="22"
+                                   HeightRequest="22">
+
+                                <Image.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding ToggleShowPasswordCommand}" />
+                                </Image.GestureRecognizers>
+
+                            </Image>
+
+                        </Grid>
+
+                    </Grid>
+                </Border>
+
+                <Label Text="Forgot password?"
+                   FontSize="12.5" FontAttributes="Bold" TextColor="#EA444A"
+                   HorizontalOptions="End" Margin="0,0,4,20">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoToForgotPasswordCommand}"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!-- ERROR -->
+            <Border BackgroundColor="#FDEAEA" StrokeThickness="0" StrokeShape="RoundRectangle 10"
+                    Padding="14,11" Margin="0,0,0,14"
+                    IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}">
+                <Label Text="{Binding ErrorMessage}" TextColor="#EA444A" FontSize="12.5"
+                       FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            </Border>
+
+            <!-- LOG IN -->
+            <Button Text="Log in"
+                    Command="{Binding LoginCommand}"
+                    BackgroundColor="#EA444A"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15.5"
+                    CornerRadius="24"
+                    HeightRequest="52"
+                    BorderWidth="0"/>
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="#EA444A"
+                               HorizontalOptions="Center"
+                               Margin="0,16,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+        <!-- POST-LOGIN BRAND MOMENT: shown briefly right after a successful login, then
+             the app navigates on to the role dashboard. Hidden the rest of the time.
+             Driven by LoginPage.xaml.cs reacting to LoginViewModel.IsShowingSuccessAnimation. -->
+        <Grid x:Name="PostLoginOverlay"
+              BackgroundColor="White"
+              IsVisible="False"
+              Opacity="0">
+            <Image x:Name="PostLoginLogo"
+                   Source="logo.png"
+                   Aspect="AspectFit"
+                   WidthRequest="240"
+                   HeightRequest="189"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   Opacity="0"
+                   Scale="0.75"/>
+        </Grid>
+    </Grid>
+</ContentPage>

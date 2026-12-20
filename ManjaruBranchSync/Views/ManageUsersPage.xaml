@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             x:Class="ManjaruBranchSync.Views.ManageUsersPage"
+             x:DataType="vm:ManageUsersViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- HEADER -->
+
+        <Grid Grid.Row="0"
+              BackgroundColor="White"
+              Padding="18,10"
+              ColumnDefinitions="38,*,Auto"
+              HeightRequest="58">
+
+            <!-- BACK BUTTON -->
+            <Border Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    WidthRequest="38"
+                    HeightRequest="38"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped"/>
+                </Border.GestureRecognizers>
+
+                <Image Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=1F2937"
+                       WidthRequest="20"
+                       HeightRequest="20"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+            </Border>
+
+            <!-- TITLE -->
+            <Label Grid.Column="1"
+                   Text="Coordinators"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"
+                   Margin="8,0,0,0"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   VerticalTextAlignment="Center"/>
+
+            <!-- ADD BUTTON -->
+            <Border Grid.Column="2"
+                    BackgroundColor="#EA444A"
+                    StrokeShape="RoundRectangle 10"
+                    StrokeThickness="0"
+                    HeightRequest="38"
+                    Padding="14,0"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddTapped"/>
+                </Border.GestureRecognizers>
+
+                <Label Text="+ Add"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
+
+            </Border>
+
+        </Grid>
+
+        <!-- MAIN CONTENT -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="18,16,18,26"
+                                 Spacing="10">
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="#EA444A"/>
+
+                <!-- COORDINATOR LIST -->
+                <CollectionView ItemsSource="{Binding Users}">
+
+                    <CollectionView.EmptyView>
+
+                        <Border BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,18">
+
+                            <VerticalStackLayout Spacing="4">
+
+                                <Label Text="No coordinators yet"
+                                       FontSize="13.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151"
+                                       HorizontalOptions="Center"/>
+
+                                <Label Text="Tap + Add above to create the first one."
+                                       FontSize="11"
+                                       TextColor="#9CA3AF"
+                                       HorizontalOptions="Center"/>
+
+                            </VerticalStackLayout>
+
+                        </Border>
+
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:UserModel">
+
+                            <Border BackgroundColor="White"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="15,13"
+                                    Margin="0,0,0,9">
+
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <!-- USER INFO -->
+                                    <VerticalStackLayout Grid.Column="0"
+                                                         Spacing="3"
+                                                         VerticalOptions="Center">
+
+                                        <Label Text="{Binding Username}"
+                                               FontSize="13.5"
+                                               FontAttributes="Bold"
+                                               TextColor="#1F2937"/>
+
+                                        <Label Text="{Binding Email}"
+                                               FontSize="11"
+                                               TextColor="#6B7280"/>
+
+                                        <Border BackgroundColor="#F3F4F6"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 6"
+                                                Padding="7,3"
+                                                HorizontalOptions="Start"
+                                                Margin="0,2,0,0">
+
+                                            <Label Text="{Binding BranchName}"
+                                                   FontSize="9.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#6B7280"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                    <!-- ACTIONS -->
+                                    <VerticalStackLayout Grid.Column="1"
+                     Spacing="6">
+
+                                        <Button Text="Edit"
+            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ManageUsersViewModel}},
+                              Path=EditUserCommand}"
+            CommandParameter="{Binding .}"
+            BackgroundColor="#F3F4F6"
+            TextColor="#1F2937"
+            FontAttributes="Bold"
+            FontSize="10"
+            CornerRadius="8"
+            HeightRequest="30"
+            Padding="10,0"/>
+
+                                        <Button Text="Delete"
+            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ManageUsersViewModel}},
+                              Path=DeleteUserCommand}"
+            CommandParameter="{Binding .}"
+            BackgroundColor="#FDEAEA"
+            TextColor="#EA444A"
+            FontAttributes="Bold"
+            FontSize="10"
+            CornerRadius="8"
+            HeightRequest="30"
+            Padding="10,0"/>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- ADD COORDINATOR POPUP OVERLAY -->
+
+        <Grid x:Name="AddUserOverlay"
+              Grid.RowSpan="2"
+              IsVisible="False"
+              BackgroundColor="#99000000"
+              ZIndex="100">
+
+            <!-- TAP OUTSIDE TO CLOSE -->
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCancelUserTapped"/>
+            </Grid.GestureRecognizers>
+
+            <!-- POPUP CARD -->
+            <Border BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="20"
+                    Margin="24"
+                    WidthRequest="350"
+                    MaximumWidthRequest="370"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+
+                <Border.Shadow>
+                    <Shadow Brush="#1F2937"
+                            Opacity="0.18"
+                            Radius="16"
+                            Offset="0,5"/>
+                </Border.Shadow>
+
+                <!-- PREVENT POPUP TAP FROM CLOSING -->
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnPopupTapped"/>
+                </Border.GestureRecognizers>
+
+                <VerticalStackLayout Spacing="14">
+
+                    <!-- POPUP HEADER -->
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <VerticalStackLayout Grid.Column="0"
+                                             Spacing="2">
+
+                            <Label Text="Add new coordinator"
+                                   FontSize="17"
+                                   FontAttributes="Bold"
+                                   TextColor="#1F2937"/>
+
+                            <Label Text="Only branches without a coordinator already are listed."
+                                   FontSize="10.5"
+                                   TextColor="#9CA3AF"/>
+
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <!-- USERNAME -->
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="Username"
+                               FontSize="11.5"
+                               FontAttributes="Bold"
+                               TextColor="#374151"/>
+
+                        <Border BackgroundColor="#FAFAFB"
+                                Stroke="#D1D5DB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                HeightRequest="48">
+
+                            <Entry Placeholder="Enter username"
+                                   PlaceholderColor="#9CA3AF"
+                                   TextColor="#1F2937"
+                                   Text="{Binding NewUsername}"
+                                   FontSize="13"
+                                   Margin="14,0"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- EMAIL -->
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="Email"
+                               FontSize="11.5"
+                               FontAttributes="Bold"
+                               TextColor="#374151"/>
+
+                        <Border BackgroundColor="#FAFAFB"
+                                Stroke="#D1D5DB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                HeightRequest="48">
+
+                            <Entry Placeholder="Enter email"
+                                   PlaceholderColor="#9CA3AF"
+                                   TextColor="#1F2937"
+                                   Text="{Binding NewEmail}"
+                                   Keyboard="Email"
+                                   FontSize="13"
+                                   Margin="14,0"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- PASSWORD -->
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="Temporary Password"
+                               FontSize="11.5"
+                               FontAttributes="Bold"
+                               TextColor="#374151"/>
+
+                        <Border BackgroundColor="#FAFAFB"
+                                Stroke="#D1D5DB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                HeightRequest="48">
+
+                            <Entry Placeholder="Enter temporary password"
+                                   PlaceholderColor="#9CA3AF"
+                                   TextColor="#1F2937"
+                                   Text="{Binding NewPassword}"
+                                   IsPassword="True"
+                                   FontSize="13"
+                                   Margin="14,0"
+                                   VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- BRANCH -->
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="Branch"
+                               FontSize="11.5"
+                               FontAttributes="Bold"
+                               TextColor="#374151"/>
+
+                        <Border BackgroundColor="#FAFAFB"
+                                Stroke="#D1D5DB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                HeightRequest="48">
+
+                            <Picker Title="Select branch"
+                                    TitleColor="#9CA3AF"
+                                    TextColor="#1F2937"
+                                    ItemsSource="{Binding AvailableBranches}"
+                                    ItemDisplayBinding="{Binding BranchName}"
+                                    SelectedItem="{Binding SelectedBranch}"
+                                    FontSize="13"
+                                    Margin="14,0"
+                                    VerticalOptions="Center"/>
+
+                        </Border>
+
+                    </VerticalStackLayout>
+
+                    <!-- ERROR MESSAGE -->
+                    <Border BackgroundColor="#FDEAEA"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10"
+                            IsVisible="{Binding ErrorMessage,
+                                               Converter={StaticResource StringToBoolConverter}}">
+
+                        <Label Text="{Binding ErrorMessage}"
+                               TextColor="#EA444A"
+                               FontSize="11.5"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"/>
+
+                    </Border>
+
+                    <!-- BUTTONS -->
+                    <VerticalStackLayout Spacing="10"
+                     Margin="0,4,0,0">
+
+                        <!-- CREATE ACCOUNT -->
+                        <Button Text="Create Account"
+                                Command="{Binding AddUserCommand}"
+                                BackgroundColor="#EA444A"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CornerRadius="22"
+                                HeightRequest="48"
+                                BorderWidth="0"/>
+
+                        <!-- CANCEL -->
+                        <Button Text="Cancel"
+                                Clicked="OnCancelUserClicked"
+                                BackgroundColor="White"
+                                TextColor="#EA444A"
+                                FontAttributes="Bold"
+                                FontSize="12.5"
+                                CornerRadius="22"
+                                HeightRequest="46"
+                                BorderColor="#EA444A"
+                                BorderWidth="1"/>
+
+                    </VerticalStackLayout>
+
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#EA444A"
+                                       HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

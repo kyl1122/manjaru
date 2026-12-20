@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             x:Class="ManjaruBranchSync.Views.SendFeedbackPage"
+             x:DataType="vm:SendFeedbackViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="0">
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0"
+              BackgroundColor="White"
+              Padding="18,16,18,12"
+              ColumnDefinitions="Auto,*">
+
+            <!-- BACK ICON -->
+            <Border Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    HeightRequest="38"
+                    WidthRequest="38"
+                    Margin="0,0,12,0"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped"/>
+                </Border.GestureRecognizers>
+
+                <Image Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=000000"
+                       WidthRequest="20"
+                       HeightRequest="20"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+            </Border>
+
+            <!-- TITLE -->
+            <Label Grid.Column="1"
+                   Text="Send Feedback"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"
+                   VerticalOptions="Center"
+                   VerticalTextAlignment="Center"/>
+
+        </Grid>
+
+        <!-- EXISTING CONTENT -->
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="18,16,18,26"
+                                 Spacing="12">
+
+                <!-- TASK CARD -->
+                <Border BackgroundColor="#FFFFFF"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        Padding="16,14">
+
+                    <VerticalStackLayout Spacing="4">
+
+                        <Label Text="TASK"
+                               FontSize="9"
+                               FontAttributes="Bold"
+                               TextColor="#9CA3AF"
+                               CharacterSpacing="1"/>
+
+                        <Label Text="{Binding TaskTitle}"
+                               FontSize="14.5"
+                               FontAttributes="Bold"
+                               TextColor="Black"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+                <!-- MESSAGE INPUT -->
+                <VerticalStackLayout Spacing="6">
+
+                    <Label Text="Your message"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           TextColor="#374151"/>
+
+                    <Border BackgroundColor="White"
+                            Stroke="#D1D5DB"
+                            StrokeThickness="1.2"
+                            StrokeShape="RoundRectangle 10">
+
+                        <Editor Placeholder="Type your update or feedback..."
+                                PlaceholderColor="#9CA3AF"
+                                TextColor="#1F2937"
+                                Text="{Binding Message}"
+                                HeightRequest="100"
+                                FontSize="13.5"
+                                Margin="14,10"/>
+
+                    </Border>
+
+                </VerticalStackLayout>
+
+                <!-- ERROR MESSAGE -->
+                <Border BackgroundColor="#FDEAEA"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="12,10"
+                        IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}">
+
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="#FF4444"
+                           FontSize="11.5"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center"/>
+
+                </Border>
+
+                <!-- COORDINATOR SEND BUTTON -->
+                <Button Text="Send to Admin"
+        Command="{Binding SendCommand}"
+        IsVisible="{Binding IsCoordinator}"
+        BackgroundColor="#EA444A"
+        TextColor="White"
+        FontAttributes="Bold"
+        FontSize="14.5"
+        CornerRadius="10"
+        HeightRequest="50"
+        BorderWidth="0"/>
+
+                <!-- EMPLOYEE SEND BUTTON -->
+                <Button Text="Send to Coordinator"
+        Command="{Binding SendCommand}"
+        IsVisible="{Binding IsEmployee}"
+        BackgroundColor="#EA444A"
+        TextColor="White"
+        FontAttributes="Bold"
+        FontSize="14.5"
+        CornerRadius="10"
+        HeightRequest="50"
+        BorderWidth="0"/>
+
+                <!-- LOADING -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="#EA444A"
+                                   HorizontalOptions="Center"/>
+
+                <!-- PREVIOUS MESSAGES -->
+                <Label Text="Previous messages"
+                       FontSize="14"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"
+                       Margin="2,10,0,0"/>
+
+                <CollectionView ItemsSource="{Binding PreviousFeedbacks}">
+
+                    <CollectionView.EmptyView>
+
+                        <Border BackgroundColor="White"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="16,14">
+
+                            <Label Text="No messages on this task yet."
+                                   FontSize="12"
+                                   TextColor="#6B7280"/>
+
+                        </Border>
+
+                    </CollectionView.EmptyView>
+
+                    <CollectionView.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:FeedbackModel">
+
+                            <Border BackgroundColor="White"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 14"
+                                    Padding="15,13"
+                                    Margin="0,0,0,9">
+
+                                <VerticalStackLayout Spacing="4">
+
+                                    <Label Text="{Binding Message}"
+                                           FontSize="12.5"
+                                           TextColor="#1F2937"
+                                           LineBreakMode="WordWrap"/>
+
+                                    <Label Text="{Binding CreatedAt}"
+                                           FontSize="10"
+                                           TextColor="#9CA3AF"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

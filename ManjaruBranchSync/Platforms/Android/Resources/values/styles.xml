@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+	<!-- MainActivity.cs references "@style/Maui.SplashTheme" directly, but this
+	     project never actually defined it - Shell's internal Android rendering
+	     (creating its navigation chrome) requires a theme that descends from
+	     Theme.MaterialComponents, and without this file, there was nothing here
+	     to satisfy that. -->
+	<style name="Maui.SplashTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+		<item name="windowNoTitle">true</item>
+		<item name="windowActionBar">false</item>
+		<item name="android:windowBackground">@drawable/splash</item>
+		<item name="android:windowTranslucentStatus">true</item>
+	</style>
+	<style name="MainTheme" parent="Maui.SplashTheme">
+	</style>
+</resources>

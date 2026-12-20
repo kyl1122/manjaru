@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+    x:Class="ManjaruBranchSync.Views.CallLogsPage"
+    x:DataType="vm:CallLogsViewModel"
+    BackgroundColor="#F3F4F6"
+    Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- HEADER -->
+        <Grid
+            Grid.Row="0"
+            BackgroundColor="White"
+            Padding="18,16,18,12"
+            ColumnDefinitions="Auto,*">
+
+            <Border
+                Grid.Column="0"
+                BackgroundColor="Transparent"
+                StrokeShape="RoundRectangle 12"
+                StrokeThickness="0"
+                HeightRequest="38"
+                WidthRequest="38"
+                Margin="0,0,12,0">
+
+                <Image
+    Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=000000"
+    WidthRequest="20"
+    HeightRequest="20"
+    Aspect="AspectFit"
+    HorizontalOptions="Center"
+    VerticalOptions="Center"/>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnBackTapped"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Label
+                Grid.Column="1"
+                Text="Call Logs"
+                FontSize="21"
+                FontAttributes="Bold"
+                TextColor="#1F2937"
+                VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- FILTER TABS -->
+        <Grid
+            Grid.Row="1"
+            BackgroundColor="White"
+            Padding="18,0,18,14"
+            ColumnDefinitions="Auto,Auto"
+            ColumnSpacing="8">
+
+            <!-- ALL TAB -->
+            <Border
+                Grid.Column="0"
+                BackgroundColor="#F3F4F6"
+                Stroke="#E5E7EB"
+                StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 20"
+                Padding="18,9">
+
+                <Border.Triggers>
+                    <DataTrigger
+                        TargetType="Border"
+                        Binding="{Binding SelectedTab}"
+                        Value="All">
+
+                        <Setter
+                            Property="BackgroundColor"
+                            Value="#EA444A"/>
+
+                        <Setter
+                            Property="Stroke"
+                            Value="#EA444A"/>
+                    </DataTrigger>
+                </Border.Triggers>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding SelectTabCommand}"
+                        CommandParameter="All"/>
+                </Border.GestureRecognizers>
+
+                <Label
+                    Text="All"
+                    FontSize="12.5"
+                    FontAttributes="Bold"
+                    TextColor="#4B5563">
+
+                    <Label.Triggers>
+                        <DataTrigger
+                            TargetType="Label"
+                            Binding="{Binding SelectedTab}"
+                            Value="All">
+
+                            <Setter
+                                Property="TextColor"
+                                Value="White"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Border>
+
+            <!-- MISSED TAB -->
+            <Border
+                Grid.Column="1"
+                BackgroundColor="#F3F4F6"
+                Stroke="#E5E7EB"
+                StrokeThickness="1.5"
+                StrokeShape="RoundRectangle 20"
+                Padding="18,9">
+
+                <Border.Triggers>
+                    <DataTrigger
+                        TargetType="Border"
+                        Binding="{Binding SelectedTab}"
+                        Value="Missed">
+
+                        <Setter
+                            Property="BackgroundColor"
+                            Value="#EA444A"/>
+
+                        <Setter
+                            Property="Stroke"
+                            Value="#EA444A"/>
+                    </DataTrigger>
+                </Border.Triggers>
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding SelectTabCommand}"
+                        CommandParameter="Missed"/>
+                </Border.GestureRecognizers>
+
+                <Label
+                    Text="Missed"
+                    FontSize="12.5"
+                    FontAttributes="Bold"
+                    TextColor="#4B5563">
+
+                    <Label.Triggers>
+                        <DataTrigger
+                            TargetType="Label"
+                            Binding="{Binding SelectedTab}"
+                            Value="Missed">
+
+                            <Setter
+                                Property="TextColor"
+                                Value="White"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+            </Border>
+        </Grid>
+
+        <!-- CALL LOG CONTENT -->
+        <Grid
+            Grid.Row="2"
+            Padding="18,4,18,16">
+
+            <ActivityIndicator
+                IsRunning="{Binding IsLoading}"
+                IsVisible="{Binding IsLoading}"
+                Color="#FF4444"
+                VerticalOptions="Center"/>
+
+            <!-- EMPTY STATE -->
+            <VerticalStackLayout
+                IsVisible="{Binding IsEmpty}"
+                VerticalOptions="Center"
+                Spacing="6">
+
+                <Label
+                    Text="No call history yet"
+                    FontSize="15"
+                    FontAttributes="Bold"
+                    TextColor="#374151"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="Calls you make or receive through BranchSync will show up here."
+                    FontSize="12"
+                    TextColor="#9CA3AF"
+                    HorizontalOptions="Center"
+                    HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+            <!-- CALL LOG LIST -->
+            <CollectionView
+                ItemsSource="{Binding Logs}"
+                IsVisible="{Binding IsEmpty, Converter={StaticResource InverseBoolConverter}}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CallLogDisplayItem">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            Padding="0,13">
+
+                            <Label
+                                Grid.Column="0"
+                                Text="{Binding DisplayName}"
+                                FontSize="13.5"
+                                FontAttributes="Bold"
+                                TextColor="#1F2937"/>
+
+                            <Label
+                                Grid.Column="1"
+                                Text="{Binding DisplayTime}"
+                                FontSize="11.5"
+                                TextColor="#9CA3AF"
+                                VerticalOptions="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout
+                        Orientation="Vertical"
+                        ItemSpacing="0"/>
+                </CollectionView.ItemsLayout>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>

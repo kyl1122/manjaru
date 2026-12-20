@@ -1,0 +1,28 @@
+<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ManjaruBranchSync"
+             xmlns:conv="clr-namespace:ManjaruBranchSync.Converters"
+             x:Class="ManjaruBranchSync.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <conv:StringToBoolConverter x:Key="StringToBoolConverter" />
+            <conv:FilterActiveBgConverter x:Key="FilterActiveBgConverter" />
+            <conv:FilterActiveBorderConverter x:Key="FilterActiveBorderConverter" />
+            <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <conv:PriorityActiveBgConverter x:Key="PriorityActiveBgConverter" />
+            <conv:PriorityActiveBorderConverter x:Key="PriorityActiveBorderConverter" />
+            <conv:ShowHideTextConverter x:Key="ShowHideTextConverter" />
+            <conv:StatusBadgeBgConverter x:Key="StatusBadgeBgConverter" />
+            <conv:StatusBadgeTextConverter x:Key="StatusBadgeTextConverter" />
+            <conv:InitialLetterConverter x:Key="InitialLetterConverter" />
+            <conv:ActiveTextColorConverter x:Key="ActiveTextColorConverter" />
+            <conv:PriorityBadgeBgConverter x:Key="PriorityBadgeBgConverter" />
+            <conv:PriorityBadgeTextConverter x:Key="PriorityBadgeTextConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

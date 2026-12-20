@@ -1,0 +1,665 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+    x:Class="ManjaruBranchSync.Views.CreateTaskPage"
+    x:DataType="vm:CreateTaskViewModel"
+    BackgroundColor="#F4F5F7"
+    Title="New Task"
+    Shell.NavBarIsVisible="False">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+
+            <Color x:Key="BrandRed">#EA444A</Color>
+            <Color x:Key="PageBackground">#F4F5F7</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="InputBackground">#FAFAFB</Color>
+            <Color x:Key="BorderColor">#E5E7EB</Color>
+            <Color x:Key="PrimaryText">#1F2937</Color>
+            <Color x:Key="SecondaryText">#6B7280</Color>
+            <Color x:Key="PlaceholderText">#9CA3AF</Color>
+
+            <Style
+                x:Key="FieldLabelStyle"
+                TargetType="Label">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter
+                    Property="TextColor"
+                    Value="{StaticResource PrimaryText}"/>
+            </Style>
+
+            <Style
+                x:Key="InputBorderStyle"
+                TargetType="Border">
+                <Setter
+                    Property="BackgroundColor"
+                    Value="{StaticResource InputBackground}"/>
+                <Setter
+                    Property="Stroke"
+                    Value="{StaticResource BorderColor}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter
+                    Property="StrokeShape"
+                    Value="RoundRectangle 14"/>
+            </Style>
+
+            <Style
+                x:Key="AssigneeBorderStyle"
+                TargetType="Border">
+                <Setter
+                    Property="BackgroundColor"
+                    Value="{StaticResource InputBackground}"/>
+                <Setter
+                    Property="Stroke"
+                    Value="{StaticResource BorderColor}"/>
+                <Setter Property="StrokeThickness" Value="1"/>
+                <Setter
+                    Property="StrokeShape"
+                    Value="RoundRectangle 14"/>
+                <Setter Property="Padding" Value="12,10"/>
+                <Setter Property="Margin" Value="0,0,0,8"/>
+            </Style>
+
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid
+        RowDefinitions="Auto,*"
+        BackgroundColor="{StaticResource PageBackground}">
+
+        <!-- STANDARD HEADER -->
+        <Border
+            Grid.Row="0"
+            BackgroundColor="White"
+            Stroke="#E5E7EB"
+            StrokeThickness="1"
+            Padding="16,10">
+
+            <Grid
+                ColumnDefinitions="44,*,44"
+                HeightRequest="44">
+
+                <!-- BACK BUTTON -->
+                <Border Grid.Column="0"
+        BackgroundColor="Transparent"
+        StrokeThickness="0"
+        WidthRequest="40"
+        HeightRequest="40"
+        HorizontalOptions="Start"
+        VerticalOptions="Center">
+
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnCancelClicked"/>
+                    </Border.GestureRecognizers>
+
+                    <Image Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=1F2937"
+           WidthRequest="20"
+           HeightRequest="20"
+           Aspect="AspectFit"
+           HorizontalOptions="Center"
+           VerticalOptions="Center"/>
+
+                </Border>
+
+                <Label
+                    Grid.Column="1"
+                    Text="Create New Task"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="{StaticResource PrimaryText}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    HorizontalTextAlignment="Center"/>
+
+                <BoxView
+                    Grid.Column="2"
+                    WidthRequest="40"
+                    HeightRequest="40"
+                    Opacity="0"
+                    InputTransparent="True"/>
+
+            </Grid>
+
+        </Border>
+
+        <!-- SCROLLABLE PAGE CONTENT -->
+        <ScrollView
+            Grid.Row="1"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout
+                Padding="18,18,18,30"
+                Spacing="16"
+                MaximumWidthRequest="460"
+                HorizontalOptions="Fill">
+
+                <Border
+                    BackgroundColor="{StaticResource CardBackground}"
+                    Stroke="{StaticResource BorderColor}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="16,18">
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- TASK TITLE -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Task Title"
+                                Style="{StaticResource FieldLabelStyle}"/>
+
+                            <Border
+                                Style="{StaticResource InputBorderStyle}"
+                                HeightRequest="50">
+
+                                <Entry
+                                    Text="{Binding Title}"
+                                    Placeholder="Task Title"
+                                    PlaceholderColor="{StaticResource PlaceholderText}"
+                                    TextColor="{StaticResource PrimaryText}"
+                                    FontSize="13"
+                                    BackgroundColor="Transparent"
+                                    Margin="14,0"
+                                    VerticalOptions="Center"/>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- DESCRIPTION -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Description"
+                                Style="{StaticResource FieldLabelStyle}"/>
+
+                            <Border
+                                Style="{StaticResource InputBorderStyle}"
+                                HeightRequest="96">
+
+                                <Editor
+                                    Text="{Binding Description}"
+                                    Placeholder="Description"
+                                    PlaceholderColor="{StaticResource PlaceholderText}"
+                                    TextColor="{StaticResource PrimaryText}"
+                                    FontSize="13"
+                                    BackgroundColor="Transparent"
+                                    Margin="10,6"/>
+
+                            </Border>
+
+                        </VerticalStackLayout>
+
+                        <!-- DEADLINE -->
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label Text="Deadline"
+                                   Style="{StaticResource FieldLabelStyle}"/>
+
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="10">
+
+                                <!-- DATE -->
+                                <VerticalStackLayout Grid.Column="0"
+                                                     Spacing="5">
+
+                                    <Label Text="Date"
+                                           FontSize="10"
+                                           TextColor="{StaticResource SecondaryText}"/>
+
+                                    <Border
+                                        Style="{StaticResource InputBorderStyle}"
+                                        HeightRequest="50">
+
+                                        <DatePicker
+                                            Date="{Binding Deadline}"
+                                            MinimumDate="{Binding MinDeadline}"
+                                            FontSize="12"
+                                            TextColor="{StaticResource PrimaryText}"
+                                            BackgroundColor="Transparent"
+                                            Margin="8,0"
+                                            HorizontalOptions="Fill"
+                                            VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                                <!-- TIME -->
+                                <VerticalStackLayout Grid.Column="1"
+                                         Spacing="5">
+
+                                    <Label Text="Time"
+                                           FontSize="10"
+                                           TextColor="{StaticResource SecondaryText}"/>
+
+                                    <Border
+                                        Style="{StaticResource InputBorderStyle}"
+                                        HeightRequest="50">
+
+                                        <TimePicker
+                                            Time="{Binding DeadlineTime}"
+                                            Format="h:mm tt"
+                                            FontSize="12"
+                                            TextColor="{StaticResource PrimaryText}"
+                                            BackgroundColor="Transparent"
+                                            Margin="8,0"
+                                            HorizontalOptions="Fill"
+                                            VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                        <!-- ASSIGNMENT -->
+                        <VerticalStackLayout Spacing="9">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="10">
+
+                                <VerticalStackLayout
+                                    Grid.Column="0"
+                                    Spacing="2">
+
+                                    <Label
+                                        Text="{Binding AssignSectionLabel}"
+                                        FontSize="12"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource PrimaryText}"/>
+
+                                    <Label
+                                        Text="You can select one or more recipients."
+                                        FontSize="10"
+                                        TextColor="{StaticResource PlaceholderText}"/>
+
+                                </VerticalStackLayout>
+
+                                <Border
+                                    Grid.Column="1"
+                                    BackgroundColor="#FDECEE"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 12"
+                                    Padding="11,6"
+                                    VerticalOptions="Center">
+
+                                    <Label
+                                        Text="Select All"
+                                        FontSize="10"
+                                        FontAttributes="Bold"
+                                        TextColor="{StaticResource BrandRed}"
+                                        VerticalOptions="Center">
+
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                                Command="{Binding SelectAllCoordinatorsCommand}"/>
+                                        </Label.GestureRecognizers>
+
+                                    </Label>
+
+                                </Border>
+
+                            </Grid>
+
+                            <!-- ASSIGNEE LIST -->
+                            <CollectionView
+                                ItemsSource="{Binding Coordinators}"
+                                SelectionMode="None"
+                                MaximumHeightRequest="185">
+
+                                <CollectionView.EmptyView>
+
+                                    <Border
+                                        BackgroundColor="{StaticResource InputBackground}"
+                                        Stroke="{StaticResource BorderColor}"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="18">
+
+                                        <Label
+                                            FontSize="11"
+                                            TextColor="{StaticResource SecondaryText}"
+                                            HorizontalTextAlignment="Center">
+
+                                            <Label.Triggers>
+
+                                                <DataTrigger
+                                                    TargetType="Label"
+                                                    Binding="{Binding IsAdmin}"
+                                                    Value="True">
+
+                                                    <Setter
+                                                        Property="Text"
+                                                        Value="No branch coordinators available."/>
+
+                                                </DataTrigger>
+
+                                                <DataTrigger
+                                                    TargetType="Label"
+                                                    Binding="{Binding IsAdmin}"
+                                                    Value="False">
+
+                                                    <Setter
+                                                        Property="Text"
+                                                        Value="No employees available."/>
+
+                                                </DataTrigger>
+
+                                            </Label.Triggers>
+
+                                        </Label>
+
+                                    </Border>
+
+                                </CollectionView.EmptyView>
+
+                                <CollectionView.ItemTemplate>
+
+                                    <DataTemplate x:DataType="vm:SelectableCoordinator">
+
+                                        <Border Style="{StaticResource AssigneeBorderStyle}">
+
+                                            <Border.GestureRecognizers>
+
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CreateTaskViewModel}},
+                                                                      Path=ToggleCoordinatorCommand}"
+                                                    CommandParameter="{Binding .}"/>
+
+                                            </Border.GestureRecognizers>
+
+                                            <Grid
+                                                ColumnDefinitions="Auto,*,Auto"
+                                                ColumnSpacing="11">
+
+                                                <Border
+                                                    Grid.Column="0"
+                                                    WidthRequest="22"
+                                                    HeightRequest="22"
+                                                    BackgroundColor="White"
+                                                    Stroke="#D1D5DB"
+                                                    StrokeThickness="1"
+                                                    StrokeShape="RoundRectangle 7"
+                                                    VerticalOptions="Center">
+
+                                                    <Border.Triggers>
+
+                                                        <DataTrigger
+                                                            TargetType="Border"
+                                                            Binding="{Binding IsChecked}"
+                                                            Value="True">
+
+                                                            <Setter
+                                                                Property="BackgroundColor"
+                                                                Value="{StaticResource BrandRed}"/>
+
+                                                            <Setter
+                                                                Property="Stroke"
+                                                                Value="{StaticResource BrandRed}"/>
+
+                                                        </DataTrigger>
+
+                                                    </Border.Triggers>
+
+                                                    <Label
+                                                        Text="✓"
+                                                        FontSize="12"
+                                                        FontAttributes="Bold"
+                                                        TextColor="White"
+                                                        IsVisible="{Binding IsChecked}"
+                                                        HorizontalOptions="Center"
+                                                        VerticalOptions="Center"/>
+
+                                                </Border>
+
+                                                <VerticalStackLayout
+                                                    Grid.Column="1"
+                                                    Spacing="2"
+                                                    VerticalOptions="Center">
+
+                                                    <Label
+                                                        Text="{Binding Username}"
+                                                        FontSize="12.5"
+                                                        FontAttributes="Bold"
+                                                        TextColor="{StaticResource PrimaryText}"/>
+
+                                                    <Label
+                                                        Text="{Binding BranchName}"
+                                                        FontSize="10"
+                                                        TextColor="{StaticResource SecondaryText}"/>
+
+                                                </VerticalStackLayout>
+
+                                                <Border
+                                                    Grid.Column="2"
+                                                    WidthRequest="24"
+                                                    HeightRequest="24"
+                                                    BackgroundColor="#FDECEE"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 12"
+                                                    IsVisible="{Binding IsChecked}"
+                                                    VerticalOptions="Center">
+
+                                                    <Label
+                                                        Text="✓"
+                                                        FontSize="11"
+                                                        FontAttributes="Bold"
+                                                        TextColor="{StaticResource BrandRed}"
+                                                        HorizontalOptions="Center"
+                                                        VerticalOptions="Center"/>
+
+                                                </Border>
+
+                                            </Grid>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+
+                        <!-- PRIORITY -->
+                        <VerticalStackLayout Spacing="8">
+
+                            <Label
+                                Text="Priority"
+                                Style="{StaticResource FieldLabelStyle}"/>
+
+                            <Grid
+                                ColumnDefinitions="*,*,*,*"
+                                ColumnSpacing="8">
+
+                                <Border
+                                    Grid.Column="0"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding SelectedPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Urgent}">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding SelectPriorityCommand}"
+                                            CommandParameter="Urgent"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Urgent"
+                                        FontSize="9.5"
+                                        FontAttributes="Bold"
+                                        TextColor="{Binding SelectedPriority,
+                                            Converter={StaticResource ActiveTextColorConverter},
+                                            ConverterParameter=Urgent}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Border
+                                    Grid.Column="1"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding SelectedPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=High}">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding SelectPriorityCommand}"
+                                            CommandParameter="High"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="High"
+                                        FontSize="9.5"
+                                        FontAttributes="Bold"
+                                        TextColor="{Binding SelectedPriority,
+                                            Converter={StaticResource ActiveTextColorConverter},
+                                            ConverterParameter=High}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Border
+                                    Grid.Column="2"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding SelectedPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Normal}">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding SelectPriorityCommand}"
+                                            CommandParameter="Normal"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Normal"
+                                        FontSize="9.5"
+                                        FontAttributes="Bold"
+                                        TextColor="{Binding SelectedPriority,
+                                            Converter={StaticResource ActiveTextColorConverter},
+                                            ConverterParameter=Normal}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                                <Border
+                                    Grid.Column="3"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding SelectedPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Low}">
+
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding SelectPriorityCommand}"
+                                            CommandParameter="Low"/>
+                                    </Border.GestureRecognizers>
+
+                                    <Label
+                                        Text="Low"
+                                        FontSize="9.5"
+                                        FontAttributes="Bold"
+                                        TextColor="{Binding SelectedPriority,
+                                            Converter={StaticResource ActiveTextColorConverter},
+                                            ConverterParameter=Low}"
+                                        HorizontalOptions="Center"
+                                        VerticalOptions="Center"/>
+
+                                </Border>
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+
+                        <!-- ERROR MESSAGE -->
+                        <Border
+                            BackgroundColor="#FFF1F2"
+                            Stroke="#FECDD3"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 12"
+                            Padding="12,10"
+                            IsVisible="{Binding ErrorMessage,
+                                Converter={StaticResource StringToBoolConverter}}">
+
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                FontSize="10.5"
+                                FontAttributes="Bold"
+                                TextColor="{StaticResource BrandRed}"
+                                HorizontalTextAlignment="Center"/>
+
+                        </Border>
+
+                        <!-- BUTTONS -->
+                        <VerticalStackLayout Spacing="10">
+
+                            <Button
+                                Text="Create Task"
+                                Command="{Binding CreateTaskCommand}"
+                                BackgroundColor="{StaticResource BrandRed}"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="14"
+                                HeightRequest="50"
+                                BorderWidth="0"/>
+
+                            <Button
+                                Text="Cancel"
+                                Clicked="OnCancelClicked"
+                                BackgroundColor="White"
+                                TextColor="{StaticResource BrandRed}"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                CornerRadius="14"
+                                HeightRequest="48"
+                                BorderColor="{StaticResource BrandRed}"
+                                BorderWidth="1"/>
+
+                        </VerticalStackLayout>
+
+                        <ActivityIndicator
+                            IsRunning="{Binding IsLoading}"
+                            IsVisible="{Binding IsLoading}"
+                            Color="{StaticResource BrandRed}"
+                            HorizontalOptions="Center"/>
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

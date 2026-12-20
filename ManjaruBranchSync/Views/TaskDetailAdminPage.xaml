@@ -1,0 +1,1254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ManjaruBranchSync.ViewModels"
+             xmlns:models="clr-namespace:ManjaruBranchSync.Models"
+             x:Class="ManjaruBranchSync.Views.TaskDetailAdminPage"
+             x:DataType="vm:TaskDetailAdminViewModel"
+             BackgroundColor="#F3F4F6"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*"
+          RowSpacing="0">
+
+        <!-- ===================================================== -->
+        <!-- HEADER -->
+        <!-- ===================================================== -->
+
+        <Grid Grid.Row="0"
+              BackgroundColor="White"
+              Padding="18,16,16,12"
+              ColumnDefinitions="Auto,*,Auto">
+
+            <!-- BACK BUTTON -->
+            <Border Grid.Column="0"
+                    BackgroundColor="Transparent"
+                    StrokeThickness="0"
+                    HeightRequest="38"
+                    WidthRequest="38"
+                    Margin="0,0,12,0"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Tapped="OnBackTapped"/>
+                </Border.GestureRecognizers>
+
+                <Image Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=000000"
+                       WidthRequest="20"
+                       HeightRequest="20"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+            </Border>
+
+
+            <!-- TITLE -->
+            <Label Grid.Column="1"
+                   Text="Task Detail"
+                   FontSize="21"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937"
+                   VerticalOptions="Center"/>
+
+
+            <!-- EDIT BUTTON -->
+            <Border Grid.Column="2"
+                    BackgroundColor="#FDECEE"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 10"
+                    HeightRequest="38"
+                    WidthRequest="38"
+                    HorizontalOptions="End"
+                    VerticalOptions="Center">
+
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer
+                        Command="{Binding ToggleEditCommand}"/>
+                </Border.GestureRecognizers>
+
+                <!-- USER REQUESTED EDIT ICON -->
+                <Image Source="https://img.icons8.com/?size=100&amp;id=3dbDiCK5fTtx&amp;format=png&amp;color=000000"
+                       WidthRequest="19"
+                       HeightRequest="19"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+            </Border>
+
+        </Grid>
+
+
+        <!-- ===================================================== -->
+        <!-- CONTENT -->
+        <!-- ===================================================== -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout Padding="18,16,18,26"
+                                 Spacing="14">
+
+
+                <!-- LOADING -->
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="#FF4444"/>
+
+
+                
+
+
+                <!-- ================================================= -->
+                <!-- NORMAL VIEW -->
+                <!-- ================================================= -->
+
+                <VerticalStackLayout Spacing="14">
+
+
+                    <!-- TASK INFO -->
+                    <Border BackgroundColor="White"
+                            StrokeShape="RoundRectangle 20"
+                            StrokeThickness="0"
+                            Padding="18">
+
+                        <Border.Shadow>
+
+                            <Shadow Brush="#1F2937"
+                                    Opacity="0.05"
+                                    Radius="12"
+                                    Offset="0,4"/>
+
+                        </Border.Shadow>
+
+
+                        <VerticalStackLayout Spacing="10">
+
+                            <Grid ColumnDefinitions="*,Auto">
+
+
+                                <!-- SELECTED BRANCH STATUS -->
+                                <Border Grid.Column="0"
+                                        BackgroundColor="{Binding SelectedSibling.Status,
+                                        Converter={StaticResource StatusBadgeBgConverter}}"
+                                        StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="0"
+                                        Padding="10,5"
+                                        HorizontalOptions="Start"
+                                        IsVisible="{Binding HasSelectedSibling}">
+
+                                    <Label Text="{Binding SelectedSibling.Status}"
+                                           FontSize="10.5"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding SelectedSibling.Status,
+                                           Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                </Border>
+
+
+                                <!-- SINGLE TASK STATUS -->
+                                <Border Grid.Column="0"
+                                        BackgroundColor="{Binding Task.Status,
+                                        Converter={StaticResource StatusBadgeBgConverter}}"
+                                        StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="0"
+                                        Padding="10,5"
+                                        HorizontalOptions="Start"
+                                        IsVisible="{Binding HasMultipleBranches,
+                                        Converter={StaticResource InverseBoolConverter}}">
+
+                                    <Label Text="{Binding Task.Status}"
+                                           FontSize="10.5"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding Task.Status,
+                                           Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                </Border>
+
+
+                                <!-- PRIORITY -->
+                                <Border Grid.Column="1"
+                                        BackgroundColor="{Binding Task.Priority,
+                                        Converter={StaticResource PriorityBadgeBgConverter}}"
+                                        StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="0"
+                                        Padding="10,5">
+
+                                    <Label Text="{Binding Task.Priority}"
+                                           FontSize="10.5"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding Task.Priority,
+                                           Converter={StaticResource PriorityBadgeTextConverter}}"/>
+
+                                </Border>
+
+                            </Grid>
+
+
+                            <!-- TITLE -->
+                            <Label Text="{Binding Task.Title}"
+                                   FontSize="19"
+                                   FontAttributes="Bold"
+                                   TextColor="#1F2937"/>
+
+
+                            <!-- DESCRIPTION -->
+                            <Label Text="{Binding Task.Description}"
+                                   FontSize="13.5"
+                                   TextColor="#6B7280"
+                                   LineBreakMode="WordWrap"/>
+
+
+                            <!-- DEADLINE INCLUDING TIME -->
+                            <Label Text="{Binding Task.Deadline,
+                                   StringFormat='Deadline: {0}'}"
+                                   FontSize="11.5"
+                                   TextColor="#9CA3AF"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+
+                    <!-- ================================================= -->
+                    <!-- MULTI-BRANCH -->
+                    <!-- ================================================= -->
+
+                    <VerticalStackLayout Spacing="10"
+                                         IsVisible="{Binding HasMultipleBranches}">
+
+
+                        <!-- ALL ASSIGNED BRANCHES -->
+                        <VerticalStackLayout
+                            IsVisible="{Binding HasSelectedSibling,
+                            Converter={StaticResource InverseBoolConverter}}"
+                            Spacing="10">
+
+                            <Label Text="ASSIGNED TO"
+                                   FontSize="9.5"
+                                   FontAttributes="Bold"
+                                   TextColor="#9CA3AF"
+                                   CharacterSpacing="1"
+                                   Margin="2,0,0,0"/>
+
+
+                            <CollectionView ItemsSource="{Binding SiblingTasks}">
+
+                                <CollectionView.ItemTemplate>
+
+                                    <DataTemplate x:DataType="models:TaskModel">
+
+                                        <Border BackgroundColor="White"
+                                                StrokeShape="RoundRectangle 14"
+                                                StrokeThickness="0"
+                                                Padding="15,13"
+                                                Margin="0,0,0,9">
+
+                                            <Border.Shadow>
+
+                                                <Shadow Brush="#1F2937"
+                                                        Opacity="0.04"
+                                                        Radius="8"
+                                                        Offset="0,2"/>
+
+                                            </Border.Shadow>
+
+
+                                            <Border.GestureRecognizers>
+
+                                                <TapGestureRecognizer
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaskDetailAdminViewModel}},
+                                                    Path=SelectSiblingCommand}"
+                                                    CommandParameter="{Binding .}"/>
+
+                                            </Border.GestureRecognizers>
+
+
+                                            <Grid ColumnDefinitions="*,Auto">
+
+
+                                                <VerticalStackLayout Grid.Column="0"
+                                                                     Spacing="3">
+
+                                                    <Label Text="{Binding BranchName}"
+                                                           FontSize="13.5"
+                                                           FontAttributes="Bold"
+                                                           TextColor="#1F2937"/>
+
+                                                    <Label Text="{Binding AssignedToName}"
+                                                           FontSize="11"
+                                                           TextColor="#6B7280"/>
+
+                                                </VerticalStackLayout>
+
+
+                                                <Border Grid.Column="1"
+                                                        BackgroundColor="{Binding Status,
+                                                        Converter={StaticResource StatusBadgeBgConverter}}"
+                                                        StrokeShape="RoundRectangle 9"
+                                                        StrokeThickness="0"
+                                                        Padding="9,4"
+                                                        VerticalOptions="Center">
+
+                                                    <Label Text="{Binding Status}"
+                                                           FontSize="10"
+                                                           FontAttributes="Bold"
+                                                           TextColor="{Binding Status,
+                                                           Converter={StaticResource StatusBadgeTextConverter}}"/>
+
+                                                </Border>
+
+                                            </Grid>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+
+
+                        <!-- ================================================= -->
+                        <!-- SELECTED BRANCH -->
+                        <!-- ================================================= -->
+
+                        <VerticalStackLayout
+                            IsVisible="{Binding HasSelectedSibling}"
+                            Spacing="10">
+
+
+                            <Grid ColumnDefinitions="Auto,*">
+
+                                <Label Grid.Column="0"
+                                       Text="&#8249; All branches"
+                                       FontSize="12.5"
+                                       FontAttributes="Bold"
+                                       TextColor="#FF4444">
+
+                                    <Label.GestureRecognizers>
+
+                                        <TapGestureRecognizer
+                                            Command="{Binding SelectSiblingCommand}"
+                                            CommandParameter="{Binding SelectedSibling}"/>
+
+                                    </Label.GestureRecognizers>
+
+                                </Label>
+
+                            </Grid>
+
+
+                            <!-- SELECTED BRANCH INFORMATION -->
+                            <Border BackgroundColor="White"
+                                    StrokeShape="RoundRectangle 16"
+                                    StrokeThickness="0"
+                                    Padding="16">
+
+                                <VerticalStackLayout Spacing="4">
+
+                                    <Label Text="{Binding SelectedSibling.BranchName}"
+                                           FontSize="14.5"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F2937"/>
+
+                                    <Label Text="{Binding SelectedSibling.AssignedToName,
+                                           StringFormat='Coordinator: {0}'}"
+                                           FontSize="11.5"
+                                           TextColor="#6B7280"/>
+
+                                </VerticalStackLayout>
+
+                            </Border>
+
+
+                            <!-- FEEDBACK TITLE -->
+                            <Label Text="FEEDBACK"
+                                   FontSize="9.5"
+                                   FontAttributes="Bold"
+                                   TextColor="#9CA3AF"
+                                   CharacterSpacing="1"
+                                   Margin="2,4,0,0"/>
+
+
+                            <!-- SELECTED BRANCH FEEDBACK -->
+                            <CollectionView ItemsSource="{Binding SiblingFeedbacks}">
+
+                                <CollectionView.EmptyView>
+
+                                    <Border BackgroundColor="White"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="16,14">
+
+                                        <Label Text="No feedback from this branch yet."
+                                               FontSize="12"
+                                               TextColor="#9CA3AF"/>
+
+                                    </Border>
+
+                                </CollectionView.EmptyView>
+
+
+                                <CollectionView.ItemTemplate>
+
+                                    <DataTemplate x:DataType="models:FeedbackModel">
+
+                                        <Border BackgroundColor="White"
+                                                StrokeShape="RoundRectangle 16"
+                                                StrokeThickness="0"
+                                                Padding="16,13"
+                                                Margin="0,0,0,9">
+
+                                            <VerticalStackLayout Spacing="4">
+
+                                                <Label Text="{Binding FromUsername}"
+                                                       FontSize="12.5"
+                                                       FontAttributes="Bold"
+                                                       TextColor="#1F2937"/>
+
+                                                <Label Text="{Binding Message}"
+                                                       FontSize="12"
+                                                       TextColor="#6B7280"/>
+
+                                                <Label Text="{Binding CreatedAt}"
+                                                       FontSize="10"
+                                                       TextColor="#9CA3AF"/>
+
+                                            </VerticalStackLayout>
+
+                                        </Border>
+
+                                    </DataTemplate>
+
+                                </CollectionView.ItemTemplate>
+
+                            </CollectionView>
+
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+
+
+                    <!-- ================================================= -->
+                    <!-- SINGLE-BRANCH ORIGINAL LAYOUT -->
+                    <!-- ================================================= -->
+
+                    <VerticalStackLayout
+                        Spacing="14"
+                        IsVisible="{Binding HasMultipleBranches,
+                        Converter={StaticResource InverseBoolConverter}}">
+
+
+                        <Border BackgroundColor="White"
+                                StrokeShape="RoundRectangle 20"
+                                StrokeThickness="0"
+                                Padding="18">
+
+                            <Border.Shadow>
+
+                                <Shadow Brush="#1F2937"
+                                        Opacity="0.05"
+                                        Radius="12"
+                                        Offset="0,4"/>
+
+                            </Border.Shadow>
+
+
+                            <Grid ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto,Auto"
+                                  RowSpacing="16">
+
+
+                                <!-- ASSIGNED TO -->
+                                <VerticalStackLayout Grid.Row="0"
+                                                     Grid.Column="0"
+                                                     Spacing="3">
+
+                                    <Label Text="ASSIGNED TO"
+                                           FontSize="9"
+                                           FontAttributes="Bold"
+                                           TextColor="#9CA3AF"
+                                           CharacterSpacing="0.8"/>
+
+                                    <Label Text="{Binding Task.AssignedToName}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F2937"/>
+
+                                </VerticalStackLayout>
+
+
+                                <!-- BRANCH -->
+                                <VerticalStackLayout Grid.Row="0"
+                                                     Grid.Column="1"
+                                                     Spacing="3">
+
+                                    <Label Text="BRANCH"
+                                           FontSize="9"
+                                           FontAttributes="Bold"
+                                           TextColor="#9CA3AF"
+                                           CharacterSpacing="0.8"/>
+
+                                    <Label Text="{Binding Task.BranchName}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F2937"/>
+
+                                </VerticalStackLayout>
+
+
+                                <!-- DEADLINE -->
+                                <VerticalStackLayout Grid.Row="1"
+                                                     Grid.Column="0"
+                                                     Spacing="3">
+
+                                    <Label Text="DEADLINE"
+                                           FontSize="9"
+                                           FontAttributes="Bold"
+                                           TextColor="#9CA3AF"
+                                           CharacterSpacing="0.8"/>
+
+                                    <Label Text="{Binding Task.Deadline}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#FF4444"/>
+
+                                </VerticalStackLayout>
+
+
+                                <!-- CREATED -->
+                                <VerticalStackLayout Grid.Row="1"
+                                                     Grid.Column="1"
+                                                     Spacing="3">
+
+                                    <Label Text="CREATED"
+                                           FontSize="9"
+                                           FontAttributes="Bold"
+                                           TextColor="#9CA3AF"
+                                           CharacterSpacing="0.8"/>
+
+                                    <Label Text="{Binding Task.CreatedAt}"
+                                           FontSize="13"
+                                           FontAttributes="Bold"
+                                           TextColor="#1F2937"/>
+
+                                </VerticalStackLayout>
+
+                            </Grid>
+
+                        </Border>
+
+
+                        <!-- FEEDBACK -->
+                        <Label Text="FEEDBACK RECEIVED"
+                               FontSize="9.5"
+                               FontAttributes="Bold"
+                               TextColor="#9CA3AF"
+                               CharacterSpacing="1"
+                               Margin="2,4,0,0"/>
+
+
+                        <CollectionView ItemsSource="{Binding Feedbacks}">
+
+                            <CollectionView.EmptyView>
+
+                                <Border BackgroundColor="White"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 14"
+                                        Padding="16,14">
+
+                                    <Label Text="No feedback on this task yet."
+                                           FontSize="12"
+                                           TextColor="#9CA3AF"/>
+
+                                </Border>
+
+                            </CollectionView.EmptyView>
+
+
+                            <CollectionView.ItemTemplate>
+
+                                <DataTemplate x:DataType="models:FeedbackModel">
+
+                                    <Border BackgroundColor="White"
+                                            StrokeShape="RoundRectangle 16"
+                                            StrokeThickness="0"
+                                            Padding="16,13"
+                                            Margin="0,0,0,9">
+
+                                        <VerticalStackLayout Spacing="4">
+
+                                            <Label Text="{Binding FromUsername}"
+                                                   FontSize="12.5"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#1F2937"/>
+
+                                            <Label Text="{Binding Message}"
+                                                   FontSize="12"
+                                                   TextColor="#6B7280"/>
+
+                                            <Label Text="{Binding CreatedAt}"
+                                                   FontSize="10"
+                                                   TextColor="#9CA3AF"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Border>
+
+                                </DataTemplate>
+
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </VerticalStackLayout>
+
+
+                    <!-- ================================================= -->
+                    <!-- DELETE -->
+                    <!-- Existing delete behavior kept -->
+                    <!-- ================================================= -->
+
+                    <Button Command="{Binding DeleteTaskCommand}"
+                            BackgroundColor="Transparent"
+                            TextColor="#FF4444"
+                            BorderColor="#FF4444"
+                            BorderWidth="1.5"
+                            FontAttributes="Bold"
+                            CornerRadius="15"
+                            HeightRequest="50"
+                            Margin="0,6,0,0">
+
+                        <Button.Triggers>
+
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding HasMultipleBranches}"
+                                         Value="True">
+
+                                <Setter Property="Text"
+                                        Value="Delete this branch's task"/>
+
+                            </DataTrigger>
+
+                            <DataTrigger TargetType="Button"
+                                         Binding="{Binding HasMultipleBranches}"
+                                         Value="False">
+
+                                <Setter Property="Text"
+                                        Value="Delete Task"/>
+
+                            </DataTrigger>
+
+                        </Button.Triggers>
+
+                    </Button>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <!-- ===================================================== -->
+        <!-- EDIT TASK POPUP -->
+        <!-- ===================================================== -->
+
+        <Grid Grid.RowSpan="2"
+      IsVisible="{Binding IsEditing}"
+      BackgroundColor="#99000000"
+      ZIndex="100">
+
+            <Border BackgroundColor="#FFFFFF"
+            Stroke="#E5E7EB"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 22"
+            Padding="0"
+            Margin="18"
+            WidthRequest="360"
+            MaximumWidthRequest="400"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <!-- HEADER -->
+                    <Grid Grid.Row="0"
+                  ColumnDefinitions="44,*,44"
+                  Padding="16,10"
+                  HeightRequest="64">
+
+                        <!-- CANCEL / BACK -->
+                        <Border Grid.Column="0"
+                        BackgroundColor="Transparent"
+                        StrokeThickness="0"
+                        WidthRequest="40"
+                        HeightRequest="40"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                            Command="{Binding ToggleEditCommand}"/>
+                            </Border.GestureRecognizers>
+
+                            <Image Source="https://img.icons8.com/?size=100&amp;id=40217&amp;format=png&amp;color=1F2937"
+                           WidthRequest="20"
+                           HeightRequest="20"
+                           Aspect="AspectFit"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+
+                        </Border>
+
+                        <Label Grid.Column="1"
+                       Text="Edit Task"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="#1F2937"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"/>
+
+                        <BoxView Grid.Column="2"
+                         WidthRequest="40"
+                         HeightRequest="40"
+                         Opacity="0"
+                         InputTransparent="True"/>
+
+                    </Grid>
+
+
+                    <!-- FORM -->
+                    <ScrollView Grid.Row="1"
+                        MaximumHeightRequest="620"
+                        VerticalScrollBarVisibility="Never">
+
+                        <VerticalStackLayout Padding="16,8,16,20"
+                                     Spacing="16">
+
+
+                            <!-- ================================================= -->
+                            <!-- TASK TITLE -->
+                            <!-- ================================================= -->
+
+                            <VerticalStackLayout Spacing="7">
+
+                                <Label Text="Task Title"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                                <Border BackgroundColor="#FAFAFB"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                HeightRequest="50">
+
+                                    <Entry Text="{Binding EditTitle}"
+                                   Placeholder="Task Title"
+                                   PlaceholderColor="#9CA3AF"
+                                   TextColor="#1F2937"
+                                   FontSize="13"
+                                   BackgroundColor="Transparent"
+                                   Margin="14,0"
+                                   VerticalOptions="Center"/>
+
+                                </Border>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- ================================================= -->
+                            <!-- DESCRIPTION -->
+                            <!-- ================================================= -->
+
+                            <VerticalStackLayout Spacing="7">
+
+                                <Label Text="Description"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                                <Border BackgroundColor="#FAFAFB"
+                                Stroke="#E5E7EB"
+                                StrokeThickness="1"
+                                StrokeShape="RoundRectangle 14"
+                                HeightRequest="96">
+
+                                    <Editor Text="{Binding EditDescription}"
+                                    Placeholder="Description"
+                                    PlaceholderColor="#9CA3AF"
+                                    TextColor="#1F2937"
+                                    FontSize="13"
+                                    BackgroundColor="Transparent"
+                                    Margin="10,6"/>
+
+                                </Border>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- ================================================= -->
+                            <!-- DEADLINE -->
+                            <!-- ================================================= -->
+
+                            <VerticalStackLayout Spacing="7">
+
+                                <Label Text="Deadline"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                                <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="10">
+
+
+                                    <!-- DATE -->
+                                    <VerticalStackLayout Grid.Column="0"
+                                                 Spacing="5">
+
+                                        <Label Text="Date"
+                                       FontSize="10"
+                                       TextColor="#6B7280"/>
+
+                                        <Border BackgroundColor="#FAFAFB"
+                                        Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        HeightRequest="50">
+
+                                            <DatePicker Date="{Binding EditDeadline}"
+                                                Format="MMM dd, yyyy"
+                                                FontSize="12"
+                                                TextColor="#1F2937"
+                                                BackgroundColor="Transparent"
+                                                Margin="8,0"
+                                                HorizontalOptions="Fill"
+                                                VerticalOptions="Center"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+
+                                    <!-- TIME -->
+                                    <VerticalStackLayout Grid.Column="1"
+                                                 Spacing="5">
+
+                                        <Label Text="Time"
+                                       FontSize="10"
+                                       TextColor="#6B7280"/>
+
+                                        <Border BackgroundColor="#FAFAFB"
+                                        Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        StrokeShape="RoundRectangle 14"
+                                        HeightRequest="50">
+
+                                            <TimePicker Time="{Binding EditDeadlineTime}"
+                                                Format="h:mm tt"
+                                                FontSize="12"
+                                                TextColor="#1F2937"
+                                                BackgroundColor="Transparent"
+                                                Margin="8,0"
+                                                HorizontalOptions="Fill"
+                                                VerticalOptions="Center"/>
+
+                                        </Border>
+
+                                    </VerticalStackLayout>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- ASSIGNMENT -->
+                            <VerticalStackLayout Spacing="9">
+
+                                <Grid ColumnDefinitions="*,Auto"
+          ColumnSpacing="10">
+
+                                    <VerticalStackLayout
+            Grid.Column="0"
+            Spacing="2">
+
+                                        <Label
+                Text="Assign to (check one or more branch coordinators)"
+                FontSize="12"
+                FontAttributes="Bold"
+                TextColor="#1F2937"/>
+
+                                        <Label
+                Text="You can select one or more recipients."
+                FontSize="10"
+                TextColor="#9CA3AF"/>
+
+                                    </VerticalStackLayout>
+
+                                    <Border
+            Grid.Column="1"
+            BackgroundColor="#FDECEE"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 12"
+            Padding="11,6"
+            VerticalOptions="Center">
+
+                                        <Label
+                Text="Select All"
+                FontSize="10"
+                FontAttributes="Bold"
+                TextColor="#EA444A"
+                VerticalOptions="Center">
+
+                                            <Label.GestureRecognizers>
+
+                                                <TapGestureRecognizer
+                        Command="{Binding SelectAllEditCoordinatorsCommand}"/>
+
+                                            </Label.GestureRecognizers>
+
+                                        </Label>
+
+                                    </Border>
+
+                                </Grid>
+
+
+                                <CollectionView
+        ItemsSource="{Binding EditCoordinators}"
+        SelectionMode="None"
+        MaximumHeightRequest="185">
+
+                                    <CollectionView.EmptyView>
+
+                                        <Border
+                BackgroundColor="#FAFAFB"
+                Stroke="#E5E7EB"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 14"
+                Padding="18">
+
+                                            <Label
+                    Text="No branch coordinators available."
+                    FontSize="11"
+                    TextColor="#6B7280"
+                    HorizontalTextAlignment="Center"/>
+
+                                        </Border>
+
+                                    </CollectionView.EmptyView>
+
+
+                                    <CollectionView.ItemTemplate>
+
+                                        <DataTemplate x:DataType="vm:SelectableCoordinator">
+
+                                            <Border
+                    BackgroundColor="#FAFAFB"
+                    Stroke="#E5E7EB"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="12,10"
+                    Margin="0,0,0,8">
+
+                                                <Border.GestureRecognizers>
+
+                                                    <TapGestureRecognizer
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TaskDetailAdminViewModel}},
+                                              Path=ToggleEditCoordinatorCommand}"
+                            CommandParameter="{Binding .}"/>
+
+                                                </Border.GestureRecognizers>
+
+
+                                                <Grid
+                        ColumnDefinitions="Auto,*,Auto"
+                        ColumnSpacing="11">
+
+
+                                                    <Border
+                            Grid.Column="0"
+                            WidthRequest="22"
+                            HeightRequest="22"
+                            BackgroundColor="White"
+                            Stroke="#D1D5DB"
+                            StrokeThickness="1"
+                            StrokeShape="RoundRectangle 7"
+                            VerticalOptions="Center">
+
+                                                        <Border.Triggers>
+
+                                                            <DataTrigger
+                                    TargetType="Border"
+                                    Binding="{Binding IsChecked}"
+                                    Value="True">
+
+                                                                <Setter
+                                        Property="BackgroundColor"
+                                        Value="#EA444A"/>
+
+                                                                <Setter
+                                        Property="Stroke"
+                                        Value="#EA444A"/>
+
+                                                            </DataTrigger>
+
+                                                        </Border.Triggers>
+
+                                                        <Label
+                                Text="✓"
+                                FontSize="12"
+                                FontAttributes="Bold"
+                                TextColor="White"
+                                IsVisible="{Binding IsChecked}"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                                                    </Border>
+
+
+                                                    <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="2"
+                            VerticalOptions="Center">
+
+                                                        <Label
+                                Text="{Binding Username}"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                TextColor="#1F2937"/>
+
+                                                        <Label
+                                Text="{Binding BranchName}"
+                                FontSize="10"
+                                TextColor="#6B7280"/>
+
+                                                    </VerticalStackLayout>
+
+
+                                                    <Border
+                            Grid.Column="2"
+                            WidthRequest="24"
+                            HeightRequest="24"
+                            BackgroundColor="#FDECEE"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 12"
+                            IsVisible="{Binding IsChecked}"
+                            VerticalOptions="Center">
+
+                                                        <Label
+                                Text="✓"
+                                FontSize="11"
+                                FontAttributes="Bold"
+                                TextColor="#EA444A"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+
+                                                    </Border>
+
+                                                </Grid>
+
+                                            </Border>
+
+                                        </DataTemplate>
+
+                                    </CollectionView.ItemTemplate>
+
+                                </CollectionView>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- ================================================= -->
+                            <!-- PRIORITY -->
+                            <!-- ================================================= -->
+
+                            <VerticalStackLayout Spacing="8">
+
+                                <Label Text="Priority"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937"/>
+
+                                <Grid ColumnDefinitions="*,*,*,*"
+                              ColumnSpacing="8">
+
+
+                                    <!-- URGENT -->
+                                    <Border Grid.Column="0"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding EditPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Urgent}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                        Command="{Binding SelectEditPriorityCommand}"
+                                        CommandParameter="Urgent"/>
+
+                                        </Border.GestureRecognizers>
+
+                                        <Label Text="Urgent"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding EditPriority,
+                                           Converter={StaticResource ActiveTextColorConverter},
+                                           ConverterParameter=Urgent}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                    </Border>
+
+
+                                    <!-- HIGH -->
+                                    <Border Grid.Column="1"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding EditPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=High}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                        Command="{Binding SelectEditPriorityCommand}"
+                                        CommandParameter="High"/>
+
+                                        </Border.GestureRecognizers>
+
+                                        <Label Text="High"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding EditPriority,
+                                           Converter={StaticResource ActiveTextColorConverter},
+                                           ConverterParameter=High}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                    </Border>
+
+
+                                    <!-- NORMAL -->
+                                    <Border Grid.Column="2"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding EditPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Normal}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                        Command="{Binding SelectEditPriorityCommand}"
+                                        CommandParameter="Normal"/>
+
+                                        </Border.GestureRecognizers>
+
+                                        <Label Text="Normal"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding EditPriority,
+                                           Converter={StaticResource ActiveTextColorConverter},
+                                           ConverterParameter=Normal}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                    </Border>
+
+
+                                    <!-- LOW -->
+                                    <Border Grid.Column="3"
+                                    HeightRequest="38"
+                                    Stroke="#E5E7EB"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 19"
+                                    BackgroundColor="{Binding EditPriority,
+                                        Converter={StaticResource PriorityActiveBgConverter},
+                                        ConverterParameter=Low}">
+
+                                        <Border.GestureRecognizers>
+
+                                            <TapGestureRecognizer
+                                        Command="{Binding SelectEditPriorityCommand}"
+                                        CommandParameter="Low"/>
+
+                                        </Border.GestureRecognizers>
+
+                                        <Label Text="Low"
+                                       FontSize="9.5"
+                                       FontAttributes="Bold"
+                                       TextColor="{Binding EditPriority,
+                                           Converter={StaticResource ActiveTextColorConverter},
+                                           ConverterParameter=Low}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+
+                                    </Border>
+
+                                </Grid>
+
+                            </VerticalStackLayout>
+
+
+                            <!-- ================================================= -->
+                            <!-- BUTTONS -->
+                            <!-- ================================================= -->
+
+                            <VerticalStackLayout Spacing="10">
+
+                                <Button Text="Save Changes"
+                                Command="{Binding SaveChangesCommand}"
+                                BackgroundColor="#EA444A"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                CornerRadius="14"
+                                HeightRequest="50"
+                                BorderWidth="0"/>
+
+                                <Button Text="Cancel"
+                                Command="{Binding ToggleEditCommand}"
+                                BackgroundColor="White"
+                                TextColor="#EA444A"
+                                FontSize="12.5"
+                                FontAttributes="Bold"
+                                CornerRadius="14"
+                                HeightRequest="48"
+                                BorderColor="#EA444A"
+                                BorderWidth="1"/>
+
+                            </VerticalStackLayout>
+
+
+                            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       IsVisible="{Binding IsLoading}"
+                                       Color="#EA444A"
+                                       HorizontalOptions="Center"/>
+
+                        </VerticalStackLayout>
+
+                    </ScrollView>
+
+                </Grid>
+
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
